@@ -3,211 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050817">
-<title>PRABHA AI - Rewards Platform</title>
+<meta name="theme-color" content="#080b19">
+<title>PRABHA AI</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#050817;color:white;font-family:Arial,sans-serif}
-header{background:#101a35;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293957}
-.logo{font-size:25px;font-weight:bold;color:#f3c66b}
-.small{font-size:12px;color:#9baac9;line-height:1.7}
-main{max-width:900px;margin:auto;padding:15px}
-.card{background:#101a35;border:1px solid #293957;padding:20px;border-radius:15px;margin-bottom:16px}
-h2{font-size:19px;margin-top:0}
-input{width:100%;padding:14px;margin:8px 0;background:#071126;border:1px solid #35476c;border-radius:9px;color:white;font-size:15px}
-button{padding:13px 18px;border:0;border-radius:9px;background:#e8bd62;color:#111827;font-weight:bold;cursor:pointer;margin:4px 2px}
-.secondary{background:#293957;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
+body{margin:0;background:#080b19;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 20px;background:#10172b;border-bottom:1px solid #303b50;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;color:#f7c95c;letter-spacing:2px}
+small,.muted{color:#a5aec3}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:#121b30;border:1px solid #293650;border-radius:17px;padding:20px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 15px}
+h3{color:#f7c95c}
+input{width:100%;padding:14px;margin:7px 0;background:#080f20;border:1px solid #35445f;border-radius:10px;color:white;font-size:15px}
+button{border:0;border-radius:10px;padding:13px 17px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(120deg,#f5c65a,#d99a28);color:#17120a}
+.secondary{background:#253550;color:white}
+.danger{background:#622e39;color:white}
+.full{width:100%;margin-top:9px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
+.tabs button{background:#18243a;color:#fff}
+.tabs button.active{background:#eab84b;color:#17120a}
+.balance{font-size:35px;font-weight:900;color:#f7c95c;margin:10px 0}
+.coin-area{text-align:center;padding:20px}
+.coin{width:170px;height:170px;border-radius:50%;margin:18px auto;background:radial-gradient(circle,#fff2ae 0%,#f5c64e 40%,#a76c12 72%,#ffe08a 100%);border:7px double #fff0a6;box-shadow:0 0 35px #dba52b55;display:flex;align-items:center;justify-content:center;color:#684000;font-size:35px;font-weight:900;cursor:pointer;user-select:none;transition:.1s}
+.coin:active{transform:scale(.94)}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#0c1528;border-radius:12px;padding:15px}
+.stat strong{display:block;font-size:20px;color:#f7c95c;margin-top:8px}
 .hidden{display:none!important}
-.gold{color:#f3c66b}
-.status{color:#f3c66b;font-size:13px;line-height:1.6}
-.success{color:#83e5b1;font-size:13px;line-height:1.6}
-.error{color:#ff8585;font-size:13px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#081329;padding:16px;border-radius:10px;color:#9baac9;font-size:13px}
-.stat strong{display:block;color:#f3c66b;font-size:21px;margin-top:8px;overflow-wrap:anywhere}
-.balance{font-size:35px;color:#f3c66b;font-weight:bold}
-.coin{
- width:145px;height:145px;border-radius:50%;margin:25px auto;
- display:flex;align-items:center;justify-content:center;text-align:center;
- background:radial-gradient(circle,#fff0bb,#d5a443 55%,#66400f);
- border:7px solid #f8d98b;color:#321d06;font-size:25px;font-weight:900;
- box-shadow:0 0 35px #d5a44355;cursor:pointer;user-select:none;
- transition:transform .12s,box-shadow .12s;
-}
-.coin:active{transform:scale(.91);box-shadow:0 0 45px #f3c66b}
-hr{border:0;border-top:1px solid #293957;margin:18px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:11px;border-bottom:1px solid #293957}
-.badge{display:inline-block;padding:6px 11px;border-radius:20px;background:#193c30;color:#83e5b1;font-size:12px}
-.notice{background:#081329;padding:12px;border-radius:9px;font-size:12px;color:#9baac9;line-height:1.7}
-@media(max-width:450px){main{padding:10px}.card{padding:15px}}
+.notice{padding:12px;border-radius:10px;background:#1b2940;color:#c8d5ed;margin:10px 0;font-size:13px}
+.error{color:#ff8c8c}
+.success{color:#83e5ae}
+hr{border:0;border-top:1px solid #293650;margin:16px 0}
+footer{text-align:center;padding:25px;color:#697891;font-size:12px}
 </style>
 </head>
 
 <body>
+
 <header>
- <div>
-  <div class="logo">PRABHA AI</div>
-  <div class="small">PREMIUM REWARDS PLATFORM</div>
- </div>
- <button id="logoutBtn" class="secondary hidden" onclick="logout()">Logout</button>
+<div>
+<div class="logo">PRABHA AI</div>
+<small>REWARDS PLATFORM</small>
+</div>
+<button class="secondary" id="logoutBtn" onclick="logout()" hidden>Logout</button>
 </header>
 
 <main>
 
-<section id="loginSection">
- <div class="card">
-  <h2 class="gold">PRABHA AI LOGIN</h2>
-  <p class="small">Secure access to your account.</p>
-  <input id="email" type="email" placeholder="Email address" autocomplete="username">
-  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-  <button id="loginBtn" onclick="login()">Login</button>
-  <p id="loginMessage" class="status">Sign in with your registered Firebase account.</p>
- </div>
+<!-- AUTHENTICATION -->
+<section id="authSection" class="card">
+<h2 id="authTitle">Welcome to PRABHA AI</h2>
+<p class="muted">Sign in or create your account.</p>
+
+<input id="name" placeholder="Full name" autocomplete="name">
+<input id="email" type="email" placeholder="Email address" autocomplete="email">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+
+<button class="primary full" onclick="login()">LOGIN</button>
+<button class="secondary full" onclick="register()">CREATE ACCOUNT</button>
+
+<p id="authMessage" class="error"></p>
 </section>
 
-<section id="loadingSection" class="card hidden">
- <h2>Loading PRABHA AI...</h2>
- <p class="small">Securely verifying your account.</p>
+<!-- APPLICATION -->
+<section id="appSection" class="hidden">
+
+<div class="card">
+<h2>Welcome, <span id="userName">User</span> 👋</h2>
+<p class="muted" id="userEmail"></p>
+<div class="statgrid">
+<div class="stat">
+<small>PRABHA BALANCE</small>
+<strong id="balance">0</strong>
+</div>
+<div class="stat">
+<small>COIN VALUE</small>
+<strong>₹0.01</strong>
+</div>
+</div>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="showTab('mine',this)">Mining</button>
+<button onclick="showTab('wallet',this)">Wallet</button>
+<button onclick="showTab('referral',this)">Referral</button>
+</div>
+
+<!-- MINING -->
+<div id="mineTab" class="card">
+<h2>PRABHA Coin Mining</h2>
+<p class="muted">Tap the coin to earn rewards.</p>
+
+<div class="coin-area">
+<div class="coin" onclick="tapCoin()">P</div>
+<h3>PRABHA COIN</h3>
+<p class="muted">1 Coin = ₹0.01</p>
+<button class="primary" onclick="tapCoin()">TAP TO MINE</button>
+<p id="tapMessage" class="success"></p>
+</div>
+</div>
+
+<!-- WALLET -->
+<div id="walletTab" class="card hidden">
+<h2>My Wallet</h2>
+<div class="balance"><span id="walletBalance">0</span> <small>Coins</small></div>
+<p>Estimated value: ₹<span id="walletValue">0.00</span></p>
+<hr>
+<h3>Withdrawals</h3>
+<p class="muted">Withdrawal requests are not yet enabled. Real payouts remain disabled until verification is complete.</p>
+<button class="secondary full" disabled>WITHDRAWAL COMING SOON</button>
+</div>
+
+<!-- REFERRAL -->
+<div id="referralTab" class="card hidden">
+<h2>Referral Program</h2>
+<p>Referral reward</p>
+<div class="balance">₹299</div>
+<p class="muted">Eligible referral rewards are subject to server-side verification and approval.</p>
+<input id="referralCode" readonly placeholder="Your referral code">
+<button class="secondary full" onclick="copyReferral()">COPY REFERRAL CODE</button>
+<p id="refMessage"></p>
+</div>
+
+<!-- OWNER -->
+<div id="ownerSection" class="card hidden">
+<h2>👑 Owner Finance Dashboard</h2>
+<p class="muted">Private administration panel</p>
+
+<div class="statgrid">
+<div class="stat">
+<small>Total Revenue</small>
+<strong id="revenue">₹0.00</strong>
+</div>
+<div class="stat">
+<small>Owner Coins</small>
+<strong id="ownerCoins">0</strong>
+</div>
+<div class="stat">
+<small>Commission</small>
+<strong id="commission">₹0.00</strong>
+</div>
+<div class="stat">
+<small>GST</small>
+<strong id="gst">₹0.00</strong>
+</div>
+<div class="stat">
+<small>Owner Salary</small>
+<strong id="salary">₹0.00</strong>
+</div>
+<div class="stat">
+<small>Total Users</small>
+<strong id="totalUsers">0</strong>
+</div>
+</div>
+
+<button class="primary full" onclick="loadOwnerFinance()">REFRESH FINANCE</button>
+<p id="financeMessage" class="muted"></p>
+</div>
+
 </section>
-
-<!-- OWNER DASHBOARD -->
-<section id="ownerSection" class="hidden">
-
- <div class="card">
-  <h2 class="gold">OWNER CONTROL PANEL</h2>
-  <span class="badge">OWNER ACCOUNT</span>
-  <p class="small">Private administration dashboard.</p>
-  <p id="ownerEmail" class="small"></p>
-  <p id="ownerStatus" class="status">Checking owner authorization...</p>
- </div>
-
- <!-- OWNER GAME -->
- <div class="card">
-  <h2 class="gold">OWNER COIN GAME</h2>
-  <p class="small">Your personal PRABHA AI game account.</p>
-
-  <div class="grid">
-   <div class="stat">Your PRABHA Coins
-    <strong id="ownerBalance">0</strong>
-   </div>
-   <div class="stat">Proposed coin value
-    <strong>₹0.01</strong>
-   </div>
-  </div>
-
-  <button id="ownerCoin" class="coin" type="button" onclick="tapCoin()">
-   PRABHA<br>AI
-  </button>
-
-  <p id="ownerTapMessage" class="status" style="text-align:center">
-   Tap the coin to play.
-  </p>
- </div>
-
- <!-- PRIVATE OWNER FINANCE -->
- <div class="card">
-  <h2>Financial Management</h2>
-  <div class="grid">
-   <div class="stat">Sponsorship<strong id="sponsorship">₹0</strong></div>
-   <div class="stat">Commission<strong id="commission">₹0</strong></div>
-   <div class="stat">GST Records<strong id="gst">₹0</strong></div>
-   <div class="stat">Expenses<strong id="expenses">₹0</strong></div>
-   <div class="stat">Monthly Salary<strong id="salary">₹0</strong></div>
-   <div class="stat">Financial Records<strong id="recordCount">0</strong></div>
-  </div>
-  <p class="small">Private records returned by the owner-authorized backend. These are not verified bank balances.</p>
-  <button onclick="loadFinance()">Refresh Finance</button>
- </div>
-
- <div class="card">
-  <h2>Financial Records</h2>
-  <div style="overflow-x:auto">
-   <table>
-    <thead><tr><th>Category</th><th>Amount</th><th>Date</th></tr></thead>
-    <tbody id="financeRows">
-     <tr><td colspan="3">Loading records...</td></tr>
-    </tbody>
-   </table>
-  </div>
- </div>
-
- <div class="card">
-  <h2>Platform Economics</h2>
-  <div class="grid">
-   <div class="stat">Proposed coin value<strong>₹0.01</strong></div>
-   <div class="stat">Proposed referral bonus<strong>₹299</strong></div>
-   <div class="stat">Monthly fee<strong>500 coins</strong></div>
-   <div class="stat">Withdrawal commission<strong>15% proposed</strong></div>
-  </div>
-  <p class="small">These are proposed settings, not active payment promises.</p>
-  <p class="status">Tap rewards: OFF until enabled · Referral credits: OFF · Monthly fee: OFF · Real payouts: OFF</p>
- </div>
-
- <div class="card">
-  <h2>Security</h2>
-  <p class="small">Owner finance: Backend authorization required</p>
-  <p class="small">User balances: Server controlled</p>
-  <p class="small">Real-money transfers: Disabled</p>
-  <p id="financeMessage" class="status"></p>
- </div>
-</section>
-
-<!-- NORMAL USER DASHBOARD -->
-<section id="userSection" class="hidden">
- <div class="card">
-  <h2>Welcome, <span id="userName">Member</span></h2>
-  <p class="small">Your PRABHA AI account</p>
-  <div class="grid">
-   <div class="stat">PRABHA Coins<strong id="balance">0</strong></div>
-   <div class="stat">Proposed coin value<strong>₹0.01</strong></div>
-  </div>
-  <button id="userCoin" class="coin" type="button" onclick="tapCoin()">
-   PRABHA<br>AI
-  </button>
-  <p id="tapMessage" class="status" style="text-align:center">Tap the coin to play.</p>
- </div>
-
- <div class="card">
-  <h2>Referral Program</h2>
-  <p class="small">Your referral code</p>
-  <strong id="referralCode" class="gold">Loading...</strong>
-  <p class="small">Proposed referral bonus: ₹299, subject to eligibility and activation.</p>
-  <p class="status">Referral credits are currently disabled.</p>
- </div>
-
- <div class="card">
-  <h2>My Account</h2>
-  <p id="userEmail" class="small"></p>
-  <p class="small">Withdrawal status: <span class="status">Disabled</span></p>
-  <p class="notice">Real-money withdrawals are not available. No payment will be transferred through this website.</p>
- </div>
-
- <div class="card">
-  <h2>My Transactions</h2>
-  <button class="secondary" onclick="loadTransactions()">Refresh Transactions</button>
-  <div style="overflow-x:auto">
-   <table>
-    <thead><tr><th>Type</th><th>Amount</th><th>Date</th></tr></thead>
-    <tbody id="transactionRows">
-     <tr><td colspan="3">Loading transactions...</td></tr>
-    </tbody>
-   </table>
-  </div>
-  <p id="transactionMessage" class="small"></p>
- </div>
-</section>
-
 </main>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+<footer>PRABHA AI © 2026 · Secure Rewards Platform</footer>
 
-<script>
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ signInWithEmailAndPassword,
+ createUserWithEmailAndPassword,
+ updateProfile,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+import {
+ getFunctions,
+ httpsCallable
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-functions.js";
+
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
  apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
  authDomain: "prabha-ai-b9c42.firebaseapp.com",
@@ -219,308 +206,197 @@ const firebaseConfig = {
 };
 
 const OWNER_UID = "CqpAg8IjheQS760k8jIwoZaowTK2";
-const REGION = "asia-south1";
 
-let auth,db,functions,currentUser=null,isOwner=false;
-let profile={};
-let tapBusy=false;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const functions = getFunctions(app);
 
-const $=id=>document.getElementById(id);
+let currentUser = null;
+let currentBalance = 0;
+let busy = false;
 
-function showScreen(id){
- ["loginSection","loadingSection","ownerSection","userSection"]
- .forEach(x=>$(x).classList.add("hidden"));
- $(id).classList.remove("hidden");
+const $ = id => document.getElementById(id);
+
+function message(id,text,cls="muted"){
+ $(id).textContent=text;
+ $(id).className=cls;
 }
 
-function message(id,text,type="status"){
- const el=$(id);
- if(!el)return;
- el.textContent=text;
- el.className=type;
-}
-
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- })[c]);
-}
-
-function callable(name){
- return functions.httpsCallable(name);
-}
-
-function formatDate(value){
- if(!value)return "-";
+window.login = async function(){
  try{
-  const date=value.toDate?value.toDate():new Date(value);
-  return isNaN(date.getTime())?"-":date.toLocaleDateString("en-IN");
- }catch(e){return "-";}
-}
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email || !password) throw Error("Enter email and password.");
 
-// FIREBASE INITIALIZATION
-try{
- const app=firebase.apps.length?firebase.app():firebase.initializeApp(firebaseConfig);
- auth=app.auth();
- db=app.firestore();
- functions=app.functions(REGION);
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){
+  message("authMessage",e.message,"error");
+ }
+};
 
- auth.onAuthStateChanged(async user=>{
-  currentUser=user;
-  if(!user){
-   isOwner=false;
-   profile={};
-   $("logoutBtn").classList.add("hidden");
-   showScreen("loginSection");
-   return;
-  }
+window.register = async function(){
+ try{
+  const name=$("name").value.trim();
+  const email=$("email").value.trim();
+  const password=$("password").value;
 
-  $("logoutBtn").classList.remove("hidden");
-  showScreen("loadingSection");
+  if(!name || !email || password.length<6)
+   throw Error("Enter your name, email and password (minimum 6 characters).");
 
-  isOwner=user.uid===OWNER_UID;
+  const result=await createUserWithEmailAndPassword(auth,email,password);
 
-  if(isOwner){
-   $("ownerEmail").textContent="Owner: "+(user.email||"");
-   showScreen("ownerSection");
+  await updateProfile(result.user,{displayName:name});
 
-   // Owner gets a personal game profile AND private finance.
-   await loadOwnerGame();
-   await loadFinance();
-  }else{
-   await loadUserAccount();
-  }
- });
+  message("authMessage","Account created successfully.","success");
+ }catch(e){
+  message("authMessage",e.message,"error");
+ }
+};
 
-}catch(error){
- console.error(error);
- showScreen("loginSection");
- message("loginMessage","Firebase initialization failed: "+error.message,"error");
-}
+window.logout = async function(){
+ await signOut(auth);
+};
 
-// LOGIN
-async function login(){
- const email=$("email").value.trim();
- const password=$("password").value;
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
 
- if(!email||!password){
-  message("loginMessage","Enter your email and password.","error");
+ if(!user){
+  $("authSection").classList.remove("hidden");
+  $("appSection").classList.add("hidden");
+  $("logoutBtn").hidden=true;
   return;
  }
 
- $("loginBtn").disabled=true;
- message("loginMessage","Signing in...");
+ $("authSection").classList.add("hidden");
+ $("appSection").classList.remove("hidden");
+ $("logoutBtn").hidden=false;
+
+ $("userName").textContent=user.displayName || "Member";
+ $("userEmail").textContent=user.email || "";
+
+ const isOwner=user.uid===OWNER_UID;
+
+ $("ownerSection").classList.toggle("hidden",!isOwner);
+
+ await loadUserProfile();
+
+ if(isOwner) await loadOwnerFinance();
+});
+
+async function loadUserProfile(){
+ if(!currentUser) return;
 
  try{
-  await auth.signInWithEmailAndPassword(email,password);
- }catch(error){
-  message("loginMessage",error.message,"error");
- }finally{
-  $("loginBtn").disabled=false;
+  const snap=await getDoc(doc(db,"users",currentUser.uid));
+
+  if(snap.exists()){
+   const data=snap.data();
+
+   currentBalance=Number(data.balance || 0);
+
+   $("userName").textContent=data.name || currentUser.displayName || "Member";
+   $("referralCode").value=data.referralCode || currentUser.uid;
+  }else{
+   currentBalance=0;
+   $("referralCode").value=currentUser.uid;
+  }
+
+  updateBalance();
+ }catch(e){
+  message("tapMessage","Unable to load wallet: "+e.message,"error");
  }
-}
-
-async function logout(){
- try{await auth.signOut();}
- catch(error){alert("Logout error: "+error.message);}
-}
-
-// PROFILE LOADING
-async function loadProfile(){
- await callable("ensureProfile")({});
- const doc=await db.collection("users").doc(currentUser.uid).get();
-
- if(!doc.exists)throw new Error("Your game profile was not found.");
-
- profile=doc.data()||{};
- return profile;
 }
 
 function updateBalance(){
- const value=profile.balance??profile.balanceCoins??profile.coins??0;
- if(isOwner){
-  $("ownerBalance").textContent=value;
- }else{
-  $("balance").textContent=value;
- }
+ $("balance").textContent=currentBalance.toLocaleString("en-IN");
+ $("walletBalance").textContent=currentBalance.toLocaleString("en-IN");
+ $("walletValue").textContent=(currentBalance*0.01).toFixed(2);
 }
 
-// OWNER PERSONAL GAME PROFILE
-async function loadOwnerGame(){
- message("ownerTapMessage","Loading your game profile...");
+window.tapCoin=async function(){
+ if(!currentUser || busy) return;
+
+ busy=true;
+ message("tapMessage","Verifying your tap securely...");
 
  try{
-  await loadProfile();
-  updateBalance();
-  message("ownerTapMessage","Your owner game is ready. Tap the coin!","success");
- }catch(error){
-  console.error("Owner game profile error:",error);
-  $("ownerBalance").textContent="--";
-  message("ownerTapMessage","Game profile unavailable: "+error.message,"error");
- }
-}
+  // Server decides reward using authenticated UID.
+  const tapCoinFunction=httpsCallable(functions,"tapCoin");
+  const result=await tapCoinFunction({});
 
-// NORMAL USER PROFILE
-async function loadUserAccount(){
- showScreen("loadingSection");
+  if(result.data && result.data.success){
+   if(typeof result.data.balance==="number"){
+    currentBalance=result.data.balance;
+   }else{
+    await loadUserProfile();
+   }
 
- try{
-  await loadProfile();
-  showScreen("userSection");
-
-  $("userName").textContent=profile.displayName||"Member";
-  $("userEmail").textContent=currentUser.email||"";
-  $("referralCode").textContent=profile.referralCode||"Pending";
-  updateBalance();
-
-  await loadTransactions();
- }catch(error){
-  console.error("Profile error:",error);
-  showScreen("userSection");
-  $("userName").textContent="Member";
-  $("userEmail").textContent=currentUser.email||"";
-  $("balance").textContent="--";
-  $("referralCode").textContent="Unavailable";
-  message("tapMessage","Profile could not be loaded: "+error.message,"error");
- }
-}
-
-// SECURE COIN TAP FOR BOTH OWNER AND USERS
-async function tapCoin(){
- if(!currentUser||tapBusy)return;
-
- tapBusy=true;
-
- const coin=$(isOwner?"ownerCoin":"userCoin");
- const statusId=isOwner?"ownerTapMessage":"tapMessage";
-
- coin.disabled=true;
- coin.style.transform="scale(.92)";
- message(statusId,"Sending tap request...");
-
- try{
-  const result=await callable("recordTap")({});
-  const data=result.data||{};
-
-  // Never add balance in the browser.
-  // The server is responsible for all balance changes.
-  const doc=await db.collection("users").doc(currentUser.uid).get();
-
-  if(doc.exists){
-   profile=doc.data()||{};
    updateBalance();
-  }
 
-  if(data.rewarded){
-   message(statusId,"Tap recorded successfully!","success");
+   message(
+    "tapMessage",
+    "Successful tap! Reward verified by server. ❤️",
+    "success"
+   );
   }else{
-   message(statusId,data.message||"Tap received. Rewards are currently disabled.","status");
+   message("tapMessage",result.data?.message || "Tap not accepted.","error");
   }
 
- }catch(error){
-  console.error("Tap failed:",error);
-  message(statusId,"Tap failed: "+error.message,"error");
+ }catch(e){
+  message("tapMessage","Tap error: "+e.message,"error");
  }finally{
-  tapBusy=false;
-  coin.disabled=false;
-  coin.style.transform="";
+  busy=false;
  }
-}
+};
 
-// OWNER FINANCE
-async function loadFinance(){
- if(!currentUser||!isOwner)return;
-
- message("ownerStatus","Requesting private finance records...");
- message("financeMessage","Loading...");
-
- try{
-  const result=await callable("getOwnerFinance")({});
-  renderFinance(result.data||{});
-  message("ownerStatus","Owner finance request completed.","success");
-  message("financeMessage","Finance data received from secure backend.","success");
- }catch(error){
-  console.error("Owner finance error:",error);
-  $("financeRows").innerHTML='<tr><td colspan="3">Unable to load private records.</td></tr>';
-  message("ownerStatus","Owner authorization or finance request failed.","error");
-  message("financeMessage",error.message,"error");
- }
-}
-
-function renderFinance(data){
- let records=[];
-
- if(Array.isArray(data))records=data;
- else if(Array.isArray(data.records))records=data.records;
- else if(Array.isArray(data.transactions))records=data.transactions;
- else if(Array.isArray(data.items))records=data.items;
- else if(Array.isArray(data.finance))records=data.finance;
-
- const totals={sponsorship:0,commission:0,gst:0,expenses:0,salary:0};
- let rows="";
-
- records.forEach(item=>{
-  const type=String(item.type||item.category||"other").toLowerCase();
-  const amount=Number(item.amount)||0;
-
-  if(Object.prototype.hasOwnProperty.call(totals,type)){
-   totals[type]+=amount;
-  }
-
-  rows+=`<tr>
-   <td>${escapeHTML(type)}</td>
-   <td>₹${amount.toFixed(2)}</td>
-   <td>${escapeHTML(formatDate(item.createdAt||item.date))}</td>
-  </tr>`;
+window.showTab=function(tab,button){
+ ["mine","wallet","referral"].forEach(t=>{
+  $(t+"Tab").classList.toggle("hidden",t!==tab);
  });
 
- if(data.totals&&typeof data.totals==="object"){
-  Object.keys(totals).forEach(key=>{
-   if(data.totals[key]!==undefined)totals[key]=Number(data.totals[key])||0;
-  });
- }
-
- Object.keys(totals).forEach(key=>{
-  $(key).textContent="₹"+totals[key].toFixed(2);
+ document.querySelectorAll(".tabs button").forEach(b=>{
+  b.classList.remove("active");
  });
 
- $("recordCount").textContent=data.recordCount??data.totalRecords??records.length;
- $("financeRows").innerHTML=rows||'<tr><td colspan="3">No financial records available.</td></tr>';
-}
+ button.classList.add("active");
+};
 
-// TRANSACTION HISTORY
-async function loadTransactions(){
- if(!currentUser||isOwner)return;
+window.copyReferral=async function(){
+ try{
+  await navigator.clipboard.writeText($("referralCode").value);
+  message("refMessage","Referral code copied!","success");
+ }catch(e){
+  message("refMessage","Copy failed. Select and copy the code.","error");
+ }
+};
 
- const body=$("transactionRows");
- body.innerHTML='<tr><td colspan="3">Loading...</td></tr>';
+window.loadOwnerFinance=async function(){
+ if(!currentUser || currentUser.uid!==OWNER_UID) return;
+
+ message("financeMessage","Loading secure owner finance...");
 
  try{
-  const result=await callable("getMyTransactions")({});
-  const data=result.data||{};
-  const items=Array.isArray(data)?data:
-   data.transactions||data.records||data.items||[];
+  // Finance is returned by a server-authorized callable function.
+  const financeFunction=httpsCallable(functions,"getOwnerFinance");
+  const result=await financeFunction({});
 
-  if(!items.length){
-   body.innerHTML='<tr><td colspan="3">No transactions available.</td></tr>';
-   return;
-  }
+  const d=result.data || {};
 
-  body.innerHTML=items.map(item=>`
-   <tr>
-    <td>${escapeHTML(item.type||item.category||"Transaction")}</td>
-    <td>${escapeHTML(item.amount??item.coins??0)}</td>
-    <td>${escapeHTML(formatDate(item.createdAt||item.date))}</td>
-   </tr>
-  `).join("");
+  $("revenue").textContent="₹"+Number(d.revenue||0).toFixed(2);
+  $("ownerCoins").textContent=Number(d.ownerCoins||0).toLocaleString("en-IN");
+  $("commission").textContent="₹"+Number(d.commission||0).toFixed(2);
+  $("gst").textContent="₹"+Number(d.gst||0).toFixed(2);
+  $("salary").textContent="₹"+Number(d.salary||0).toFixed(2);
+  $("totalUsers").textContent=Number(d.totalUsers||0);
 
-  message("transactionMessage","Transactions loaded.","success");
- }catch(error){
-  console.error(error);
-  body.innerHTML='<tr><td colspan="3">Unable to load transactions.</td></tr>';
-  message("transactionMessage",error.message,"error");
+  message("financeMessage","Finance information updated.","success");
+
+ }catch(e){
+  message("financeMessage","Finance backend not ready: "+e.message,"error");
  }
-}
+};
+
 </script>
 </body>
 </html>
