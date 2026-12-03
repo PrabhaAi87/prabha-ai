@@ -2,255 +2,126 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRABHA AI - USDT Platform</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #050817;
-  color: white;
-  text-align: center;
-}
-
-header {
-  padding: 25px;
-  background: #101a35;
-  border-bottom: 2px solid #d4af37;
-}
-
-h1 {
-  color: #d4af37;
-  letter-spacing: 3px;
-}
-
-h2 {
-  color: #00d9ff;
-}
-
-.container {
-  max-width: 450px;
-  margin: 35px auto;
-  padding: 25px;
-  background: #101a35;
-  border: 1px solid #26395c;
-  border-radius: 15px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  border-radius: 8px;
-  border: 1px solid #52617e;
-  background: #080d20;
-  color: white;
-  font-size: 16px;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 8px;
-  background: #d4af37;
-  color: #080d20;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button.secondary {
-  background: #00d9ff;
-}
-
-button.logout {
-  background: #b83b4b;
-  color: white;
-}
-
-a {
-  color: #00d9ff;
-  cursor: pointer;
-}
-
-.card {
-  background: #080d20;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-  padding: 18px;
-  margin: 15px 0;
-}
-
-.value {
-  color: #d4af37;
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.small {
-  color: #aab5ca;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-#dashboard {
-  display: none;
-}
-
-#message {
-  color: #00d9ff;
-  padding: 10px;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  padding: 25px;
-  color: #888;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#050817;color:white;text-align:center}
+header{padding:25px;background:#101a35;border-bottom:2px solid #d4af37}
+h1{color:#d4af37;letter-spacing:3px}
+h2{color:#00d9ff}
+.container{max-width:450px;margin:25px auto;padding:22px;background:#101a35;border:1px solid #26395c;border-radius:15px}
+input{width:100%;padding:14px;margin:10px 0;border-radius:8px;border:1px solid #52617e;background:#080d20;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;background:#d4af37;color:#080d20;font-weight:bold;font-size:16px}
+.secondary{background:#00d9ff}
+.logout{background:#b83b4b;color:white}
+a{color:#00d9ff;cursor:pointer}
+.card{background:#080d20;border:1px solid #d4af37;border-radius:12px;padding:18px;margin:15px 0}
+.value{color:#d4af37;font-size:25px;font-weight:bold}
+.small{color:#aab5ca;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#dashboard,#ownerDashboard{display:none}
+#message{color:#00d9ff;padding:10px;overflow-wrap:anywhere}
+.owner{border:2px solid #d4af37;background:#121b32}
+footer{padding:25px;color:#888}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>PRABHA AI</h1>
-  <p>Your Future. Your Opportunity.</p>
-  <p>USDT Rewards Platform</p>
+<h1>PRABHA AI</h1>
+<p>Your Future. Your Opportunity.</p>
+<p>USDT Rewards Platform</p>
 </header>
 
-<!-- LOGIN AND REGISTRATION -->
-
 <div class="container" id="authBox">
+<h2 id="formTitle">Welcome to Prabha AI</h2>
+<p class="small">Create your account or login to continue.</p>
 
-  <h2 id="formTitle">Welcome to Prabha AI</h2>
+<form id="authForm">
+<input type="email" id="email" placeholder="Enter your email" required>
+<input type="password" id="password" placeholder="Enter password (minimum 6 characters)" minlength="6" required>
+<button type="submit" id="submitButton">Login</button>
+</form>
 
-  <p class="small">Create your account or login to continue.</p>
-
-  <form id="authForm">
-
-    <input
-      type="email"
-      id="email"
-      placeholder="Enter your email"
-      autocomplete="email"
-      required
-    >
-
-    <input
-      type="password"
-      id="password"
-      placeholder="Enter password (minimum 6 characters)"
-      autocomplete="current-password"
-      minlength="6"
-      required
-    >
-
-    <button type="submit" id="submitButton">
-      Login
-    </button>
-
-  </form>
-
-  <p class="small" id="switchText">
-    New user?
-    <a id="switchMode">Create Account</a>
-  </p>
-
-  <p id="message"></p>
-
+<p class="small" id="switchText">
+New user? <a id="switchMode">Create Account</a>
+</p>
+<p id="message"></p>
 </div>
-
-<!-- USER DASHBOARD -->
 
 <div class="container" id="dashboard">
+<h2>Mining Dashboard</h2>
+<p>Welcome to Prabha AI ❤️</p>
+<p class="small" id="userEmail"></p>
 
-  <h2>Mining Dashboard</h2>
-
-  <p>Welcome to Prabha AI ❤️</p>
-
-  <p class="small" id="userEmail"></p>
-
-  <div class="card">
-    <p>Proposed Joining Bonus</p>
-    <div class="value">0.50 USDT</div>
-    <p class="small">
-      Pending funding and secure activation.
-      This is not a withdrawable balance.
-    </p>
-  </div>
-
-  <div class="card">
-    <p>Mining Status</p>
-    <div class="value">Not Started</div>
-    <p class="small">
-      Real mining infrastructure is not connected yet.
-    </p>
-  </div>
-
-  <div class="card">
-    <p>Owner Commission Setting</p>
-    <div class="value">10%</div>
-    <p class="small">
-      Proposed commission on eligible net platform revenue.
-    </p>
-  </div>
-
-  <button class="secondary" id="refreshButton">
-    My Account
-  </button>
-
-  <button class="logout" id="logoutButton">
-    Logout
-  </button>
-
+<div class="card">
+<p>Proposed Joining Bonus</p>
+<div class="value">0.50 USDT</div>
+<p class="small">Proposed bonus. Pending funding and secure activation. Not withdrawable.</p>
 </div>
 
-<footer>
-  © 2026 PRABHA AI. All rights reserved.
-</footer>
+<div class="card">
+<p>Mining Status</p>
+<div class="value">Not Started</div>
+<p class="small">Mining infrastructure is not connected yet.</p>
+</div>
+
+<div id="ownerDashboard" class="card owner">
+<h2>👑 OWNER DASHBOARD</h2>
+<p class="value">OWNER VERIFIED</p>
+<p class="small" id="ownerEmail"></p>
+<p class="small" id="ownerUID"></p>
+<div class="card">
+<p>Owner Commission Setting</p>
+<div class="value">10%</div>
+<p class="small">Proposed commission on eligible net platform revenue. Not an active payout.</p>
+</div>
+<p class="small">Your account has the owner role in Firestore.</p>
+</div>
+
+<p class="small" id="roleStatus">Checking account permissions...</p>
+<button class="secondary" id="refreshButton">My Account</button>
+<button class="logout" id="logoutButton">Logout</button>
+</div>
+
+<footer>© 2026 PRABHA AI. All rights reserved.</footer>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
 
-// FIREBASE CONFIGURATION
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
+// YOUR FIREBASE CONFIGURATION
 const firebaseConfig = {
-  apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
-  authDomain: "prabha-ai-b9c42.firebaseapp.com",
-  projectId: "prabha-ai-b9c42",
-  storageBucket: "prabha-ai-b9c42.firebasestorage.app",
-  messagingSenderId: "535576106395",
-  appId: "1:535576106395:web:a21e2284ac8ead3d6bfd3e",
-  measurementId: "G-223Z3Y1K8C"
+ apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
+ authDomain: "prabha-ai-b9c42.firebaseapp.com",
+ projectId: "prabha-ai-b9c42",
+ storageBucket: "prabha-ai-b9c42.firebasestorage.app",
+ messagingSenderId: "535576106395",
+ appId: "1:535576106395:web:a21e2284ac8ead3d6bfd3e",
+ measurementId: "G-223Z3Y1K8C"
 };
-
-// INITIALIZE FIREBASE
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
-// PAGE ELEMENTS
+const db = getFirestore(app);
 
 const authBox = document.getElementById("authBox");
 const dashboard = document.getElementById("dashboard");
+const ownerDashboard = document.getElementById("ownerDashboard");
 const authForm = document.getElementById("authForm");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
@@ -258,143 +129,113 @@ const message = document.getElementById("message");
 
 let isRegister = false;
 
-// SWITCH LOGIN AND REGISTER
+// LOGIN / REGISTRATION MODE
+document.getElementById("switchText").addEventListener("click", (event) => {
+ if (event.target.id !== "switchMode") return;
 
-document.getElementById("switchMode")
-.addEventListener("click", () => {
+ isRegister = !isRegister;
 
-  isRegister = !isRegister;
+ document.getElementById("formTitle").textContent =
+  isRegister ? "Create Account" : "Welcome to Prabha AI";
 
-  document.getElementById("formTitle").textContent =
-    isRegister ? "Create Account" : "Welcome to Prabha AI";
+ document.getElementById("submitButton").textContent =
+  isRegister ? "Register" : "Login";
 
-  document.getElementById("submitButton").textContent =
-    isRegister ? "Register" : "Login";
+ document.getElementById("switchText").innerHTML =
+  isRegister
+  ? 'Already registered? <a id="switchMode">Login</a>'
+  : 'New user? <a id="switchMode">Create Account</a>';
 
-  document.getElementById("switchText").innerHTML =
-    isRegister
-    ? 'Already registered? <a id="switchMode">Login</a>'
-    : 'New user? <a id="switchMode">Create Account</a>';
-
-  document.getElementById("switchMode")
-  .addEventListener("click", switchModeAgain);
-
-  message.textContent = "";
-
+ message.textContent = "";
 });
 
-function switchModeAgain() {
-  isRegister = !isRegister;
+// LOGIN / REGISTER
+authForm.addEventListener("submit", async (event) => {
+ event.preventDefault();
 
-  document.getElementById("formTitle").textContent =
-    isRegister ? "Create Account" : "Welcome to Prabha AI";
+ const email = emailInput.value.trim();
+ const password = passwordInput.value;
 
-  document.getElementById("submitButton").textContent =
-    isRegister ? "Register" : "Login";
+ message.textContent = "Please wait...";
 
-  document.getElementById("switchText").innerHTML =
-    isRegister
-    ? 'Already registered? <a id="switchMode">Login</a>'
-    : 'New user? <a id="switchMode">Create Account</a>';
+ try {
+  if (isRegister) {
+   await createUserWithEmailAndPassword(auth, email, password);
+  } else {
+   await signInWithEmailAndPassword(auth, email, password);
+  }
+ } catch (error) {
+  message.textContent = error.code + ": " + error.message;
+ }
+});
 
-  document.getElementById("switchMode")
-  .addEventListener("click", switchModeAgain);
+// VERIFY OWNER FROM FIRESTORE
+async function checkOwner(user) {
+ ownerDashboard.style.display = "none";
 
+ const status = document.getElementById("roleStatus");
+ status.textContent = "Checking Firebase owner permissions...";
+
+ try {
+  // Document ID must equal the logged-in Firebase UID
+  const adminRef = doc(db, "admins", user.uid);
+  const adminSnap = await getDoc(adminRef);
+
+  if (adminSnap.exists() && adminSnap.data().role === "owner") {
+   ownerDashboard.style.display = "block";
+
+   document.getElementById("ownerEmail").textContent =
+    "Owner account: " + (user.email || "");
+
+   document.getElementById("ownerUID").textContent =
+    "Owner UID: " + user.uid;
+
+   status.textContent = "Owner access verified successfully!";
+  } else {
+   status.textContent = "Regular user account. Owner access not granted.";
+  }
+
+ } catch (error) {
+  status.textContent =
+   "Owner verification failed: " + error.message;
+  console.error("Owner verification error:", error);
+ }
 }
 
-// LOGIN AND REGISTRATION
-
-authForm.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-
-  message.textContent = "Please wait...";
-
-  try {
-
-    if (isRegister) {
-
-      await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      message.textContent = "Account created successfully!";
-
-    } else {
-
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      message.textContent = "Login successful!";
-
-    }
-
-  } catch (error) {
-
-    message.textContent =
-      error.code + ": " + error.message;
-
-  }
-
-});
-
 // AUTHENTICATION STATE
+onAuthStateChanged(auth, async (user) => {
+ if (user) {
+  authBox.style.display = "none";
+  dashboard.style.display = "block";
 
-onAuthStateChanged(auth, (user) => {
+  document.getElementById("userEmail").textContent =
+   "Logged in as: " + (user.email || "");
 
-  if (user) {
-
-    authBox.style.display = "none";
-    dashboard.style.display = "block";
-
-    document.getElementById("userEmail").textContent =
-      "Logged in as: " + user.email;
-
-  } else {
-
-    authBox.style.display = "block";
-    dashboard.style.display = "none";
-
-  }
-
+  await checkOwner(user);
+ } else {
+  authBox.style.display = "block";
+  dashboard.style.display = "none";
+  ownerDashboard.style.display = "none";
+ }
 });
 
 // LOGOUT
-
-document.getElementById("logoutButton")
-.addEventListener("click", async () => {
-
-  try {
-    await signOut(auth);
-    message.textContent = "Logged out successfully!";
-  } catch (error) {
-    alert(error.message);
-  }
-
+document.getElementById("logoutButton").addEventListener("click", async () => {
+ try {
+  await signOut(auth);
+ } catch (error) {
+  alert(error.message);
+ }
 });
 
-// ACCOUNT BUTTON
-
-document.getElementById("refreshButton")
-.addEventListener("click", () => {
-
-  if (auth.currentUser) {
-    alert("Your account: " + auth.currentUser.email);
-  }
-
+// ACCOUNT
+document.getElementById("refreshButton").addEventListener("click", () => {
+ if (auth.currentUser) {
+  alert("Your account: " + auth.currentUser.email);
+ }
 });
 
 console.log("Prabha AI Firebase initialized!");
-
 </script>
-
 </body>
 </html>
