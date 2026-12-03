@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRABHA AI | Digital Rewards</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRABHA AI</title>
 
 <style>
 *{box-sizing:border-box}
@@ -26,7 +26,7 @@ header{
  letter-spacing:2px;
 }
 .sub{color:#a8bde9;font-size:12px;margin-top:7px}
-.container{max-width:480px;margin:25px auto;padding:15px}
+.container{max-width:480px;margin:24px auto;padding:15px}
 .card{
  background:#101a35;
  border:1px solid #293b61;
@@ -55,7 +55,9 @@ button{
  color:#101629;
  font-weight:bold;
  font-size:15px;
+ cursor:pointer;
 }
+button:disabled{opacity:.5}
 .secondary{background:#263c68;color:white}
 .stat{
  background:#08142c;
@@ -64,11 +66,20 @@ button{
  margin:12px 0;
  border:1px solid #26385d;
 }
-.amount{font-size:25px;color:#e9c66d;font-weight:bold}
-.small{font-size:12px;color:#a9b8d7;line-height:1.6}
-.hidden{display:none}
+.amount{
+ font-size:25px;
+ color:#e9c66d;
+ font-weight:bold;
+}
+.small{
+ font-size:12px;
+ color:#a9b8d7;
+ line-height:1.6;
+}
+.hidden{display:none!important}
 .green{color:#65e3a0}
-.red{color:#ff7777}
+.error{color:#ff9292}
+.status{margin-top:12px;overflow-wrap:anywhere}
 </style>
 </head>
 
@@ -88,14 +99,24 @@ button{
   <h2>Welcome to PRABHA AI</h2>
   <p>Create your account or login.</p>
 
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Password">
+  <input id="email" type="email"
+   placeholder="Email address" autocomplete="email">
+
+  <input id="password" type="password"
+   placeholder="Password" autocomplete="current-password">
 
   <button id="registerBtn">CREATE ACCOUNT</button>
   <button class="secondary" id="loginBtn">LOGIN</button>
 
-  <p id="message" class="small"></p>
+  <p id="message" class="small status"></p>
  </div>
+</div>
+
+<!-- LOADING -->
+
+<div id="loading" class="card hidden">
+ <h2>PRABHA AI</h2>
+ <p id="loadingMessage">Checking your account...</p>
 </div>
 
 <!-- USER DASHBOARD -->
@@ -119,7 +140,7 @@ button{
   <div class="stat">
    <div class="small">Proposed joining bonus</div>
    <div class="amount">0.50 USDT</div>
-   <p class="small">Illustrative only. Not a credited payment.</p>
+   <p class="small">Display only. Not actual credited funds.</p>
   </div>
 
   <div class="stat">
@@ -137,8 +158,11 @@ button{
 
  <div class="card">
   <h2>Withdrawal Center</h2>
+
   <input id="wallet" placeholder="USDT wallet address">
-  <input id="withdrawAmount" type="number" placeholder="Amount in USDT">
+  <input id="withdrawAmount" type="number"
+   placeholder="Amount in USDT">
+
   <button id="withdrawBtn">SUBMIT DEMO REQUEST</button>
   <p id="withdrawStatus" class="small"></p>
  </div>
@@ -155,15 +179,16 @@ button{
 
  <div class="card">
   <h2>👑 OWNER DASHBOARD</h2>
+
   <p>Owner: prabheshjatfitla@gmail.com</p>
 
   <div class="stat">
-   <div class="small">Proposed commission</div>
+   <div class="small">Proposed owner commission</div>
    <div class="amount">10%</div>
   </div>
 
   <p class="small">
-   Commission display only. No real funds are transferred.
+   Display only. No real commission is transferred.
   </p>
 
   <h3>User Management</h3>
@@ -175,6 +200,8 @@ button{
 </div>
 
 </div>
+
+<!-- FIREBASE -->
 
 <script type="module">
 
@@ -201,7 +228,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// FIREBASE CONFIGURATION
+// YOUR FIREBASE CONFIGURATION
 
 const firebaseConfig = {
  apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
@@ -215,27 +242,53 @@ const firebaseConfig = {
 
 const OWNER_EMAIL = "prabheshjatfitla@gmail.com";
 
+const $ = id => document.getElementById(id);
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const $ = id => document.getElementById(id);
+// SCREEN CONTROL
 
-function showMessage(message){
+function showOnly(screen){
+ ["auth","loading","dashboard","owner"].forEach(id=>{
+  $(id).classList.add("hidden");
+ });
+
+ $(screen).classList.remove("hidden");
+}
+
+function showError(message){
+ showOnly("auth");
  $("message").textContent = message;
+ $("message").className = "small status error";
+}
+
+function showSuccess(message){
+ $("message").textContent = message;
+ $("message").className = "small status green";
 }
 
 // REGISTER
 
 $("registerBtn").addEventListener("click",async()=>{
- try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
 
-  if(!email||!password){
-   showMessage("Enter email and password.");
-   return;
-  }
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  showError("Please enter email and password.");
+  return;
+ }
+
+ if(password.length<6){
+  showError("Password must contain at least 6 characters.");
+  return;
+ }
+
+ $("registerBtn").disabled=true;
+
+ try{
 
   const result=await createUserWithEmailAndPassword(
    auth,email,password
@@ -248,80 +301,126 @@ $("registerBtn").addEventListener("click",async()=>{
    createdAt:serverTimestamp()
   });
 
-  showMessage("Account created successfully!");
+  showSuccess("Account created successfully!");
 
  }catch(error){
-  showMessage(error.message);
+
+  showError("Registration error: "+error.message);
+
+ }finally{
+
+  $("registerBtn").disabled=false;
+
  }
+
 });
 
 // LOGIN
 
 $("loginBtn").addEventListener("click",async()=>{
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ if(!email||!password){
+  showError("Enter your email and password.");
+  return;
+ }
+
+ $("loginBtn").disabled=true;
+ showOnly("loading");
+ $("loadingMessage").textContent="Signing in...";
+
  try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
 
   await signInWithEmailAndPassword(auth,email,password);
 
  }catch(error){
-  showMessage(error.message);
+
+  showError("Login error: "+error.message);
+
+ }finally{
+
+  $("loginBtn").disabled=false;
+
  }
+
 });
 
-// AUTHENTICATION AND OWNER VERIFICATION
+// AUTHENTICATION
 
 onAuthStateChanged(auth,async user=>{
 
- $("auth").classList.toggle("hidden",!!user);
- $("dashboard").classList.add("hidden");
- $("owner").classList.add("hidden");
+ if(!user){
+  showOnly("auth");
+  return;
+ }
 
- if(!user)return;
+ showOnly("loading");
+ $("loadingMessage").textContent="Checking your account...";
 
  try{
 
-  const userRef=doc(db,"users",user.uid);
-  const userSnap=await getDoc(userRef);
+  const email=String(user.email||"").toLowerCase();
 
-  if(!userSnap.exists()){
-   showMessage("User profile not found.");
-   await signOut(auth);
-   return;
-  }
+  // CHECK OWNER DOCUMENT
 
-  // VERIFY OWNER FROM FIRESTORE
-
-  const adminSnap=await getDoc(
-   doc(db,"admins",user.uid)
-  );
+  const adminRef=doc(db,"admins",user.uid);
+  const adminSnap=await getDoc(adminRef);
 
   const isOwner=
-   user.email.toLowerCase()===OWNER_EMAIL &&
+   email===OWNER_EMAIL &&
    adminSnap.exists() &&
    adminSnap.data().role==="owner";
 
   if(isOwner){
 
-   $("owner").classList.remove("hidden");
+   showOnly("owner");
    await loadUsers();
 
   }else{
 
-   $("dashboard").classList.remove("hidden");
+   // CHECK USER PROFILE
+
+   const userRef=doc(db,"users",user.uid);
+   let userSnap=await getDoc(userRef);
+
+   if(!userSnap.exists()){
+
+    await setDoc(userRef,{
+     email:user.email,
+     role:"user",
+     balance:0,
+     createdAt:serverTimestamp()
+    });
+
+   }
+
    $("userEmail").textContent=user.email;
+   showOnly("dashboard");
+
+   if(email===OWNER_EMAIL && !adminSnap.exists()){
+    $("userEmail").textContent=
+     user.email+" (Owner access not configured)";
+   }
 
   }
 
  }catch(error){
 
-  $("message").textContent="Firebase error: "+error.message;
+  // IMPORTANT: NEVER LEAVE A BLANK SCREEN
+
+  showError(
+   "Account loading error: "+
+   error.message+
+   " Please check Firebase Firestore permissions."
+  );
 
  }
 
 });
 
-// LOAD USERS FOR OWNER
+// OWNER USER LIST
 
 async function loadUsers(){
 
@@ -331,13 +430,18 @@ async function loadUsers(){
 
   $("users").innerHTML="";
 
+  if(snapshot.empty){
+   $("users").textContent="No registered users yet.";
+   return;
+  }
+
   snapshot.forEach(item=>{
 
    const data=item.data();
    const p=document.createElement("p");
 
    p.textContent=
-    (data.email||"Unknown")+" - "+(data.role||"user");
+    (data.email||"Unknown")+" | "+(data.role||"user");
 
    $("users").appendChild(p);
 
@@ -345,7 +449,8 @@ async function loadUsers(){
 
  }catch(error){
 
-  $("users").textContent=error.message;
+  $("users").textContent=
+   "User list error: "+error.message;
 
  }
 
@@ -354,8 +459,10 @@ async function loadUsers(){
 // DEMO MINING
 
 $("miningBtn").addEventListener("click",()=>{
+
  $("miningStatus").textContent=
-  "Demo started. No real mining or USDT earnings.";
+  "Demo started. No real USDT is being generated.";
+
 });
 
 // DEMO WITHDRAWAL
@@ -368,26 +475,58 @@ $("withdrawBtn").addEventListener("click",()=>{
  if(!wallet||!Number.isFinite(amount)||amount<=0){
 
   $("withdrawStatus").textContent=
-   "Enter a valid wallet address and amount.";
+   "Enter a valid wallet and amount.";
 
   return;
 
  }
 
  $("withdrawStatus").textContent=
-  "Demo only. Real withdrawal processing is not enabled.";
+  "Demo only. Real withdrawals are not enabled.";
 
 });
 
 // LOGOUT
 
 async function logout(){
- await signOut(auth);
+
+ try{
+
+  await signOut(auth);
+  showOnly("auth");
+
+ }catch(error){
+
+  alert("Logout error: "+error.message);
+
+ }
+
 }
 
 $("logoutBtn").addEventListener("click",logout);
 $("ownerLogoutBtn").addEventListener("click",logout);
 
+// FIREBASE READY
+
+$("loadingMessage").textContent="Firebase ready.";
+
+</script>
+
+<!-- MODULE LOADING FALLBACK -->
+
+<script>
+setTimeout(function(){
+ const loading=document.getElementById("loading");
+ const auth=document.getElementById("auth");
+ const message=document.getElementById("message");
+
+ if(loading && !loading.classList.contains("hidden")){
+  loading.classList.add("hidden");
+  auth.classList.remove("hidden");
+  message.textContent=
+   "Firebase is taking too long to load. Check your internet and refresh the page.";
+ }
+},10000);
 </script>
 
 </body>
