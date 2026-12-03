@@ -39,7 +39,7 @@ footer { padding: 25px; color: #aaa; }
 <main>
 <h2>Welcome to Prabha AI ❤️</h2>
 <p>Discover our AI-powered platform.</p>
-<button onclick="alert('Welcome to Prabha AI!')">
+<button onclick="showDashboard()">
 Get Started
 </button>
 </main>
@@ -60,6 +60,20 @@ const firebaseConfig = {
 }; 
   const app = initializeApp(firebaseConfig);
   console.log("Prabha AI Firebase Connected!");
+<script>
+function showDashboard() {
+  document.body.innerHTML = `
+    <div style="background:#050510;color:white;min-height:100vh;text-align:center;padding:40px 20px;">
+      <h1 style="color:#D4AF37;">PRABHA AI</h1>
+      <h2>Mining Dashboard</h2>
+      <p>Welcome to your mining platform!</p>
+      <p>Mining Status: Not Started</p>
+      <button onclick="alert('Mining setup coming soon!')" style="background:#D4AF37;padding:15px 30px;border:0;border-radius:10px;">
+        Start Mining
+      </button>
+    </div>
+  `;
+}
 </script>
 </body>
 </html>
