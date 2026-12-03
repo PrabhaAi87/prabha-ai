@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,29 +27,32 @@ button {
   color: #00101b;
   font-weight: bold;
   font-size: 16px;
+  cursor: pointer;
 }
 p { line-height: 1.7; }
 footer { padding: 25px; color: #aaa; }
 </style>
 </head>
 <body>
+
 <header>
 <h1>PRABHA AI</h1>
 <p>Your Future. Your Opportunity.</p>
 </header>
+
 <main>
 <h2>Welcome to Prabha AI ❤️</h2>
 <p>Discover our AI-powered platform.</p>
-<button onclick="showDashboard()">
-Get Started
-</button>
+<button onclick="showDashboard()">Get Started</button>
 </main>
+
 <footer>
-  <p>© 2026 Prabha AI. All rights reserved.</p>
+<p>© 2026 Prabha AI. All rights reserved.</p>
 </footer>
-  <script type="module"> 
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
   authDomain: "prabha-ai-b9c42.firebaseapp.com",
@@ -57,9 +61,12 @@ const firebaseConfig = {
   messagingSenderId: "535576106395",
   appId: "1:535576106395:web:a21e2284ac8ead3d6bfd3e",
   measurementId: "G-223Z3Y1K8C"
-}; 
-  const app = initializeApp(firebaseConfig);
-  console.log("Prabha AI Firebase Connected!");
+};
+
+const app = initializeApp(firebaseConfig);
+console.log("Prabha AI Firebase Connected!");
+</script>
+
 <script>
 function showDashboard() {
   document.body.innerHTML = `
@@ -75,5 +82,6 @@ function showDashboard() {
   `;
 }
 </script>
+
 </body>
 </html>
