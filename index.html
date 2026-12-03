@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050817">
-<title>PRABHA AI - Rewards Platform</title>
+<title>PRABHA AI - Owner Platform</title>
 
 <style>
 *{box-sizing:border-box}
@@ -14,21 +14,22 @@ body{
  font-family:Arial,sans-serif;
 }
 header{
- padding:18px;background:#101a35;
+ background:#101a35;padding:18px;
  display:flex;justify-content:space-between;
  align-items:center;border-bottom:1px solid #293957;
 }
-.logo{font-size:24px;font-weight:bold;color:#f3c66b}
-main{max-width:850px;margin:auto;padding:15px}
+.logo{font-size:25px;font-weight:bold;color:#f3c66b}
+.small{font-size:12px;color:#9baac9;line-height:1.6}
+main{max-width:900px;margin:auto;padding:15px}
 .card{
  background:#101a35;border:1px solid #293957;
- border-radius:16px;padding:20px;margin-bottom:16px;
+ padding:20px;border-radius:15px;margin-bottom:16px;
 }
 h2{font-size:19px;margin-top:0}
 input{
  width:100%;padding:14px;margin:8px 0;
- border-radius:9px;border:1px solid #35476c;
- background:#071126;color:white;font-size:15px;
+ background:#071126;border:1px solid #35476c;
+ border-radius:9px;color:white;font-size:15px;
 }
 button{
  padding:13px 18px;border:0;border-radius:9px;
@@ -36,38 +37,40 @@ button{
  font-weight:bold;cursor:pointer;margin:4px 2px;
 }
 .secondary{background:#293957;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
-.small{font-size:12px;color:#9eacc7;line-height:1.6}
 .gold{color:#f3c66b}
-.balance{font-size:38px;color:#f3c66b;font-weight:bold}
+.status{color:#f3c66b;font-size:13px;line-height:1.6}
 .grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
 }
 .stat{
- background:#081329;padding:15px;border-radius:10px;
- font-size:13px;color:#aebbd4;
+ background:#081329;padding:16px;border-radius:10px;
+ color:#9baac9;font-size:13px;
 }
 .stat strong{
- display:block;color:#f3c66b;
- font-size:21px;margin-top:8px;
+ display:block;color:#f3c66b;font-size:21px;margin-top:8px;
 }
+.balance{font-size:35px;color:#f3c66b;font-weight:bold}
 .coin{
- width:150px;height:150px;border-radius:50%;
- margin:25px auto;
- display:flex;align-items:center;justify-content:center;
- text-align:center;
+ width:145px;height:145px;border-radius:50%;
+ margin:25px auto;display:flex;align-items:center;
+ justify-content:center;text-align:center;
  background:radial-gradient(circle,#fff0bb,#d5a443 55%,#66400f);
  border:7px solid #f8d98b;
- color:#321d06;font-size:24px;font-weight:900;
+ color:#321d06;font-size:25px;font-weight:900;
  box-shadow:0 0 35px #d5a44355;
- cursor:pointer;user-select:none;
+ cursor:pointer;
 }
-.coin:active{transform:scale(.94)}
-.status{color:#f3c66b;font-size:13px}
 hr{border:0;border-top:1px solid #293957;margin:18px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid #293957}
+td,th{
+ text-align:left;padding:11px;border-bottom:1px solid #293957;
+}
+.badge{
+ display:inline-block;padding:6px 11px;border-radius:20px;
+ background:#193c30;color:#83e5b1;font-size:12px;
+}
 @media(max-width:450px){
  main{padding:10px}
  .card{padding:15px}
@@ -80,7 +83,7 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #293957}
 <header>
  <div>
   <div class="logo">PRABHA AI</div>
-  <div class="small">REWARDS COMMUNITY</div>
+  <div class="small">PREMIUM REWARDS PLATFORM</div>
  </div>
  <button id="logoutBtn" class="secondary hidden"
  onclick="logout()">Logout</button>
@@ -88,78 +91,35 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #293957}
 
 <main>
 
-<!-- LOGIN -->
-<section id="authSection">
- <div class="card">
-  <h2>Welcome to PRABHA AI</h2>
-  <p class="small">Login to your account or register.</p>
-
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Password">
-
-  <button onclick="login()">Login</button>
-  <button class="secondary" onclick="register()">Register</button>
-
-  <p id="authMessage" class="status"></p>
- </div>
-</section>
-
-<!-- USER DASHBOARD -->
-<section id="userSection" class="hidden">
+<!-- LOGIN SECTION -->
+<section id="loginSection">
 
  <div class="card">
-  <h2>Hello, <span id="userName">Member</span>!</h2>
-  <p class="small">Your PRABHA AI dashboard</p>
+  <h2 class="gold">OWNER LOGIN</h2>
+  <p class="small">Private PRABHA AI administration access.</p>
 
-  <div class="grid">
-   <div class="stat">
-    Your PRABHA Coins
-    <strong id="balance">0</strong>
-   </div>
-   <div class="stat">
-    Proposed coin value
-    <strong>₹0.01</strong>
-   </div>
-  </div>
+  <input id="email" type="email"
+   placeholder="Owner email address">
 
-  <div class="coin" onclick="tapCoin()">
-   PRABHA<br>AI
-  </div>
+  <input id="password" type="password"
+   placeholder="Owner password">
 
-  <p class="small" style="text-align:center">
-   1 tap = 1 PRABHA Coin (proposed)
-  </p>
-
-  <p id="tapStatus" class="status" style="text-align:center">
-   Rewards awaiting activation.
-  </p>
- </div>
-
- <div class="card">
-  <h2>My Referral</h2>
-  <p class="small">Your referral code</p>
-  <strong class="gold" id="referralCode">Loading...</strong>
-  <br><br>
-  <button class="secondary" onclick="copyReferral()">
-   Copy Referral Link
+  <button id="loginBtn" onclick="ownerLogin()">
+   Owner Login
   </button>
-  <hr>
-  <h3>Referral Bonus</h3>
-  <div class="balance">₹299</div>
-  <p class="small">
-   Proposed referral bonus, subject to verification,
-   funding and eligibility. Not an activated cash reward.
+
+  <p id="loginMessage" class="status">
+   Sign in with your registered owner account.
   </p>
  </div>
 
  <div class="card">
-  <h2>My Account</h2>
-  <p>Email: <span id="accountEmail"></span></p>
-  <p>Withdrawal: <span class="status">Disabled</span></p>
+  <h2>PRABHA AI</h2>
   <p class="small">
-   Coin values are proposed display values.
-   Real-money withdrawal is not currently available.
+   Secure rewards community. Login is required
+   to access your account.
   </p>
+  <p class="small">Firebase Authentication enabled.</p>
  </div>
 
 </section>
@@ -168,9 +128,10 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #293957}
 <section id="ownerSection" class="hidden">
 
  <div class="card">
-  <h2 class="gold">PRABHA AI OWNER PANEL</h2>
-  <p class="status">Owner access verified</p>
-  <p class="small">Private financial management.</p>
+  <h2 class="gold">OWNER CONTROL PANEL</h2>
+  <span class="badge">VERIFIED OWNER</span>
+  <p class="small">Welcome to PRABHA AI administration.</p>
+  <p id="ownerEmail" class="small"></p>
  </div>
 
  <div class="card">
@@ -181,31 +142,42 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #293957}
     Sponsorship
     <strong id="sponsorship">₹0</strong>
    </div>
+
    <div class="stat">
     Commission
     <strong id="commission">₹0</strong>
    </div>
+
    <div class="stat">
-    GST
+    GST Records
     <strong id="gst">₹0</strong>
    </div>
+
    <div class="stat">
     Expenses
     <strong id="expenses">₹0</strong>
    </div>
+
    <div class="stat">
     Monthly Salary
     <strong id="salary">₹0</strong>
    </div>
+
    <div class="stat">
-    Records
+    Financial Records
     <strong id="recordCount">0</strong>
    </div>
   </div>
+
+  <p class="small">
+   Financial figures are displayed from owner-only
+   Firestore records. They are not verified bank balances.
+  </p>
  </div>
 
  <div class="card">
   <h2>Financial Records</h2>
+
   <div style="overflow-x:auto">
    <table>
     <thead>
@@ -215,101 +187,183 @@ td,th{text-align:left;padding:10px;border-bottom:1px solid #293957}
       <th>Date</th>
      </tr>
     </thead>
+
     <tbody id="financeRows">
-     <tr><td colspan="3">No records loaded.</td></tr>
+     <tr>
+      <td colspan="3">Loading records...</td>
+     </tr>
     </tbody>
    </table>
   </div>
  </div>
 
  <div class="card">
-  <h2>Platform Policy</h2>
-  <p>Coin per tap: 1 PRABHA Coin</p>
-  <p>Proposed coin value: ₹0.01</p>
-  <p>Referral bonus: ₹299 proposed</p>
-  <p>Minimum withdrawal: ₹1,000 proposed</p>
+  <h2>Platform Management</h2>
+
+  <div class="grid">
+   <div class="stat">
+    Coin per tap
+    <strong>1</strong>
+   </div>
+
+   <div class="stat">
+    Proposed coin value
+    <strong>₹0.01</strong>
+   </div>
+
+   <div class="stat">
+    Referral bonus
+    <strong>₹299</strong>
+   </div>
+
+   <div class="stat">
+    Minimum withdrawal
+    <strong>₹1,000</strong>
+   </div>
+  </div>
+
+  <hr>
+
   <p>Withdrawal commission: 15% proposed</p>
-  <p>Monthly commission: Subject to policy</p>
+  <p>Monthly coin fee: 500 coins proposed</p>
   <p>GST: Subject to applicable tax rules</p>
-  <p class="status">Real-money payments disabled</p>
+
+  <p class="status">
+   Real-money payments and withdrawals are disabled.
+   Proposed values are not guaranteed financial returns.
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>Security Status</h2>
+  <p class="small">Firebase Authentication: Connected</p>
+  <p class="small">Owner verification: Required and checked</p>
+  <p class="small">Financial access: Owner only</p>
+  <p class="small">Browser balance editing: Disabled</p>
+ </div>
+
+</section>
+
+<!-- USER DASHBOARD -->
+<section id="userSection" class="hidden">
+
+ <div class="card">
+  <h2>Welcome, <span id="userName">Member</span></h2>
+  <p class="small">Your PRABHA AI account.</p>
+
+  <div class="grid">
+   <div class="stat">
+    PRABHA Coins
+    <strong id="balance">0</strong>
+   </div>
+
+   <div class="stat">
+    Proposed coin value
+    <strong>₹0.01</strong>
+   </div>
+  </div>
+
+  <div class="coin">PRABHA<br>AI</div>
+
+  <p class="status" style="text-align:center">
+   Coin rewards are awaiting secure backend activation.
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>Referral Program</h2>
+  <p class="small">Your referral code</p>
+  <strong id="referralCode" class="gold">Pending</strong>
+
+  <hr>
+
+  <h3>Referral Bonus</h3>
+  <div class="balance">₹299</div>
+  <p class="small">
+   Proposed referral bonus, subject to eligibility,
+   funding and activation.
+  </p>
+ </div>
+
+ <div class="card">
+  <h2>My Account</h2>
+  <p id="userEmail"></p>
+  <p>Withdrawal status: <span class="status">Disabled</span></p>
  </div>
 
 </section>
 
 <section id="loadingSection" class="card hidden">
- Loading PRABHA AI...
+ <h2>Loading PRABHA AI...</h2>
+ <p class="small">Verifying your account.</p>
 </section>
 
 </main>
 
-<!-- FIREBASE LIBRARIES -->
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
 
 <script>
 
-// ==================================
-// FIREBASE CONFIGURATION
-// ==================================
+// ======================================
+// PRABHA AI FIREBASE CONFIGURATION
+// ======================================
 
 const firebaseConfig = {
- apiKey: "PASTE_YOUR_API_KEY",
+ apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
  authDomain: "prabha-ai-b9c42.firebaseapp.com",
  projectId: "prabha-ai-b9c42",
- storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
- messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
- appId: "PASTE_YOUR_APP_ID"
+ storageBucket: "prabha-ai-b9c42.firebasestorage.app",
+ messagingSenderId: "535576106395",
+ appId: "1:535576106395:web:a21e2284ac8ead3d6bfd3e",
+ measurementId: "G-223Z3Y1K8C"
 };
 
+// OWNER UID
 const OWNER_UID = "CqpAg8IjheQS760k8jIwoZaowTK2";
 
+// FIREBASE VARIABLES
 let auth = null;
 let db = null;
-let functions = null;
 let currentUser = null;
 let isOwner = false;
-let userData = null;
+let authCheck = false;
 
 const $ = id => document.getElementById(id);
 
-function show(id){
- ["authSection","userSection","ownerSection",
-  "loadingSection"].forEach(x=>{
-   $(x).classList.add("hidden");
-  });
+// ======================================
+// SCREEN MANAGEMENT
+// ======================================
+
+function showScreen(id){
+
+ const screens = [
+  "loginSection",
+  "ownerSection",
+  "userSection",
+  "loadingSection"
+ ];
+
+ screens.forEach(screen=>{
+  $(screen).classList.add("hidden");
+ });
+
  $(id).classList.remove("hidden");
 }
 
-function configReady(){
- return firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY"
- && firebaseConfig.storageBucket !== "PASTE_YOUR_STORAGE_BUCKET"
- && firebaseConfig.messagingSenderId !== "PASTE_YOUR_MESSAGING_SENDER_ID"
- && firebaseConfig.appId !== "PASTE_YOUR_APP_ID";
-}
-
-// ==================================
-// FIREBASE INITIALIZATION
-// ==================================
+// ======================================
+// INITIALIZE FIREBASE
+// ======================================
 
 function initializeFirebase(){
 
- if(!window.firebase){
-  show("authSection");
-  $("authMessage").textContent =
-   "Firebase libraries failed to load. Check internet.";
-  return;
- }
-
- if(!configReady()){
-  show("authSection");
-  $("authMessage").textContent =
-   "Please add your real Firebase Web App configuration.";
-  return;
- }
-
  try{
+
+  if(!window.firebase){
+   throw new Error("Firebase SDK did not load. Check internet.");
+  }
 
   const app = firebase.apps.length
    ? firebase.app()
@@ -317,210 +371,186 @@ function initializeFirebase(){
 
   auth = app.auth();
   db = app.firestore();
-  functions = app.functions("asia-south1");
+
+  authCheck = true;
 
   auth.onAuthStateChanged(async user=>{
+
    currentUser = user;
 
    if(!user){
     isOwner = false;
     $("logoutBtn").classList.add("hidden");
-    show("authSection");
+    showScreen("loginSection");
     return;
    }
 
    $("logoutBtn").classList.remove("hidden");
-   await loadDashboard();
+
+   await verifyAccount();
+
   });
 
  }catch(error){
+
+  console.error("Firebase error:",error);
+
+  showScreen("loginSection");
+
+  $("loginMessage").textContent =
+   "Firebase initialization error: "+error.message;
+
+ }
+
+}
+
+// ======================================
+// OWNER LOGIN
+// ======================================
+
+async function ownerLogin(){
+
+ if(!authCheck || !auth){
+  $("loginMessage").textContent =
+   "Firebase is not initialized. Check SDK and configuration.";
+  return;
+ }
+
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!email || !password){
+  $("loginMessage").textContent =
+   "Enter your email and password.";
+  return;
+ }
+
+ $("loginBtn").disabled = true;
+ $("loginMessage").textContent = "Signing in...";
+
+ try{
+
+  await auth.signInWithEmailAndPassword(email,password);
+
+  // Owner verification happens in verifyAccount().
+  // A normal user will not receive owner access.
+
+ }catch(error){
+
   console.error(error);
-  show("authSection");
-  $("authMessage").textContent =
-   "Firebase error: " + error.message;
+
+  $("loginMessage").textContent =
+   error.message;
+
+ }finally{
+
+  $("loginBtn").disabled = false;
+
  }
+
 }
 
-// ==================================
-// LOGIN
-// ==================================
+// ======================================
+// VERIFY OWNER
+// ======================================
 
-async function login(){
+async function verifyAccount(){
 
- if(!auth){
-  $("authMessage").textContent =
-   "Firebase is not initialized. Check configuration.";
-  return;
- }
-
- try{
-  await auth.signInWithEmailAndPassword(
-   $("email").value.trim(),
-   $("password").value
-  );
- }catch(error){
-  $("authMessage").textContent = error.message;
- }
-}
-
-// ==================================
-// REGISTER
-// ==================================
-
-async function register(){
-
- if(!auth){
-  $("authMessage").textContent =
-   "Firebase is not initialized. Check configuration.";
-  return;
- }
-
- try{
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if(password.length < 6){
-   throw new Error("Password must be at least 6 characters.");
-  }
-
-  await auth.createUserWithEmailAndPassword(email,password);
-
-  $("authMessage").textContent =
-   "Account created. Your profile must be prepared by the server.";
-
- }catch(error){
-  $("authMessage").textContent = error.message;
- }
-}
-
-// ==================================
-// LOAD DASHBOARD
-// ==================================
-
-async function loadDashboard(){
-
- show("loadingSection");
+ showScreen("loadingSection");
 
  try{
 
   const uid = currentUser.uid;
 
-  const admin = await db.collection("admins")
-   .doc(uid).get();
+  if(uid === OWNER_UID){
 
-  isOwner =
-   uid === OWNER_UID &&
-   admin.exists &&
-   admin.data().role === "owner";
+   const adminDoc = await db
+    .collection("admins")
+    .doc(uid)
+    .get();
 
-  if(isOwner){
-   show("ownerSection");
-   await loadOwnerFinance();
+   if(!adminDoc.exists ||
+      adminDoc.data().role !== "owner"){
+
+    await auth.signOut();
+
+    $("loginMessage").textContent =
+     "Owner verification failed. Check admins document.";
+
+    return;
+   }
+
+   isOwner = true;
+
+   $("ownerEmail").textContent =
+    "Owner email: "+currentUser.email;
+
+   showScreen("ownerSection");
+
+   await loadFinance();
+
    return;
+
   }
 
-  const doc = await db.collection("users")
-   .doc(uid).get();
+  // Normal users only access their own profile.
+  isOwner = false;
 
-  if(!doc.exists){
-   show("userSection");
+  const userDoc = await db
+   .collection("users")
+   .doc(uid)
+   .get();
+
+  if(!userDoc.exists){
+
+   showScreen("userSection");
+
    $("userName").textContent = "Member";
-   $("accountEmail").textContent = currentUser.email;
+   $("userEmail").textContent = currentUser.email;
    $("balance").textContent = "0";
    $("referralCode").textContent = "Pending";
-   $("tapStatus").textContent =
-    "Your profile is awaiting server setup.";
+
    return;
+
   }
 
-  userData = doc.data();
+  const data = userDoc.data();
 
-  show("userSection");
+  showScreen("userSection");
 
   $("userName").textContent =
-   userData.displayName || "Member";
+   data.displayName || "Member";
 
-  $("accountEmail").textContent =
+  $("userEmail").textContent =
    currentUser.email;
 
   $("balance").textContent =
-   userData.balance || 0;
+   data.balance || 0;
 
   $("referralCode").textContent =
-   userData.referralCode || "Pending";
-
- }catch(error){
-  console.error(error);
-  show("authSection");
-  $("authMessage").textContent =
-   "Dashboard error: " + error.message;
- }
-}
-
-// ==================================
-// COIN TAPPING
-// ==================================
-
-async function tapCoin(){
-
- if(!currentUser || isOwner || !functions)return;
-
- try{
-
-  $("tapStatus").textContent = "Processing...";
-
-  const recordTap =
-   functions.httpsCallable("recordTap");
-
-  const result = await recordTap({});
-
-  $("balance").textContent =
-   result.data.balance;
-
-  $("tapStatus").textContent =
-   "1 PRABHA Coin awarded!";
+   data.referralCode || "Pending";
 
  }catch(error){
 
   console.error(error);
 
-  $("tapStatus").textContent =
-   "Rewards not activated. No coins awarded.";
+  showScreen("loginSection");
+
+  $("loginMessage").textContent =
+   "Account verification error: "+error.message;
 
  }
+
 }
 
-// ==================================
-// REFERRAL LINK
-// ==================================
-
-async function copyReferral(){
-
- const code = userData && userData.referralCode;
-
- if(!code){
-  alert("Referral code is not available yet.");
-  return;
- }
-
- const link = location.origin +
-  location.pathname + "?ref=" + encodeURIComponent(code);
-
- try{
-  await navigator.clipboard.writeText(link);
-  alert("Referral link copied!");
- }catch(error){
-  alert(link);
- }
-}
-
-// ==================================
+// ======================================
 // OWNER FINANCIAL RECORDS
-// ==================================
+// ======================================
 
-async function loadOwnerFinance(){
+async function loadFinance(){
 
- if(!isOwner)return;
+ if(!isOwner || !currentUser ||
+    currentUser.uid !== OWNER_UID)return;
 
  try{
 
@@ -542,17 +572,19 @@ async function loadOwnerFinance(){
 
   snapshot.forEach(doc=>{
 
-   const d = doc.data();
-   const type = String(d.type || "").toLowerCase();
-   const amount = Number(d.amount) || 0;
+   const data = doc.data();
+
+   const type = String(data.type || "").toLowerCase();
+
+   const amount = Number(data.amount) || 0;
 
    if(Object.prototype.hasOwnProperty.call(totals,type)){
     totals[type] += amount;
    }
 
-   const date = d.createdAt &&
-    d.createdAt.toDate
-    ? d.createdAt.toDate().toLocaleDateString("en-IN")
+   const date = data.createdAt &&
+    data.createdAt.toDate
+    ? data.createdAt.toDate().toLocaleDateString("en-IN")
     : "-";
 
    rows.push(
@@ -564,28 +596,31 @@ async function loadOwnerFinance(){
   });
 
   Object.keys(totals).forEach(key=>{
-   $(key).textContent = "₹"+totals[key].toFixed(2);
+   $(key).textContent =
+    "₹"+totals[key].toFixed(2);
   });
 
   $("recordCount").textContent = snapshot.size;
 
   $("financeRows").innerHTML = rows.length
    ? rows.join("")
-   : '<tr><td colspan="3">No financial records.</td></tr>';
+   : '<tr><td colspan="3">No financial records available.</td></tr>';
 
  }catch(error){
 
   console.error(error);
 
   $("financeRows").innerHTML =
-   '<tr><td colspan="3">Unable to load records.</td></tr>';
+   '<tr><td colspan="3">Unable to load records: '+
+   escapeHTML(error.message)+'</td></tr>';
 
  }
+
 }
 
-// ==================================
-// HTML SECURITY
-// ==================================
+// ======================================
+// HTML SAFETY
+// ======================================
 
 function escapeHTML(value){
 
@@ -599,9 +634,9 @@ function escapeHTML(value){
 
 }
 
-// ==================================
+// ======================================
 // LOGOUT
-// ==================================
+// ======================================
 
 async function logout(){
 
@@ -611,9 +646,9 @@ async function logout(){
 
 }
 
-// ==================================
-// START
-// ==================================
+// ======================================
+// START APPLICATION
+// ======================================
 
 initializeFirebase();
 
