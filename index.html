@@ -3,83 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PRABHA AI</title>
+<title>PRABHA AI - Owner Platform</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#050817;
- color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#050817;color:white;
+ font-family:Arial,sans-serif
 }
 header{
- background:#101a35;
- padding:24px 12px;
- text-align:center;
- border-bottom:2px solid #d9ad48;
+ background:#101a35;padding:24px 12px;
+ text-align:center;border-bottom:2px solid #d9ad48
 }
-.logo{
- color:#e9c66d;
- font-size:29px;
- font-weight:bold;
- letter-spacing:2px;
-}
+.logo{color:#e9c66d;font-size:29px;font-weight:bold;letter-spacing:2px}
 .sub{color:#a8bde9;font-size:12px;margin-top:7px}
-.container{max-width:480px;margin:24px auto;padding:15px}
+.container{max-width:520px;margin:24px auto;padding:15px}
 .card{
- background:#101a35;
- border:1px solid #293b61;
- border-radius:16px;
- padding:22px;
- margin-bottom:18px;
+ background:#101a35;border:1px solid #293b61;
+ border-radius:16px;padding:22px;margin-bottom:18px
 }
 h2{color:#e9c66d}
 input{
- width:100%;
- padding:14px;
- margin:9px 0;
- background:#071126;
- border:1px solid #405078;
- color:white;
- border-radius:9px;
- font-size:15px;
+ width:100%;padding:14px;margin:9px 0;
+ background:#071126;border:1px solid #405078;
+ color:white;border-radius:9px;font-size:15px
 }
 button{
- width:100%;
- padding:14px;
- margin-top:10px;
- border:0;
- border-radius:9px;
+ width:100%;padding:14px;margin-top:10px;
+ border:0;border-radius:9px;
  background:linear-gradient(90deg,#d4a83f,#f5d77b);
- color:#101629;
- font-weight:bold;
- font-size:15px;
- cursor:pointer;
+ color:#101629;font-weight:bold;font-size:15px;
+ cursor:pointer
 }
 button:disabled{opacity:.5}
 .secondary{background:#263c68;color:white}
 .stat{
- background:#08142c;
- padding:17px;
- border-radius:12px;
- margin:12px 0;
- border:1px solid #26385d;
+ background:#08142c;padding:17px;border-radius:12px;
+ margin:12px 0;border:1px solid #26385d
 }
-.amount{
- font-size:25px;
- color:#e9c66d;
- font-weight:bold;
-}
-.small{
- font-size:12px;
- color:#a9b8d7;
- line-height:1.6;
-}
+.amount{font-size:25px;color:#e9c66d;font-weight:bold}
+.small{font-size:12px;color:#a9b8d7;line-height:1.6}
 .hidden{display:none!important}
 .green{color:#65e3a0}
 .error{color:#ff9292}
 .status{margin-top:12px;overflow-wrap:anywhere}
+.userrow{
+ padding:12px;margin:8px 0;background:#08142c;
+ border:1px solid #26385d;border-radius:8px;
+ overflow-wrap:anywhere
+}
 </style>
 </head>
 
@@ -87,7 +59,7 @@ button:disabled{opacity:.5}
 
 <header>
  <div class="logo">✦ PRABHA AI ✦</div>
- <div class="sub">DIGITAL REWARDS PLATFORM</div>
+ <div class="sub">PREMIUM DIGITAL REWARDS PLATFORM</div>
 </header>
 
 <div class="container">
@@ -97,16 +69,15 @@ button:disabled{opacity:.5}
 <div id="auth">
  <div class="card">
   <h2>Welcome to PRABHA AI</h2>
-  <p>Create your account or login.</p>
+  <p>Secure account login</p>
 
   <input id="email" type="email"
-   placeholder="Email address" autocomplete="email">
+   placeholder="Email address" autocomplete="username">
 
   <input id="password" type="password"
    placeholder="Password" autocomplete="current-password">
 
-  <button id="registerBtn">CREATE ACCOUNT</button>
-  <button class="secondary" id="loginBtn">LOGIN</button>
+  <button id="loginBtn">LOGIN</button>
 
   <p id="message" class="small status"></p>
  </div>
@@ -116,10 +87,62 @@ button:disabled{opacity:.5}
 
 <div id="loading" class="card hidden">
  <h2>PRABHA AI</h2>
- <p id="loadingMessage">Checking your account...</p>
+ <p id="loadingMessage">Checking account...</p>
 </div>
 
-<!-- USER DASHBOARD -->
+<!-- OWNER DASHBOARD -->
+
+<div id="owner" class="hidden">
+
+ <div class="card">
+  <h2>👑 OWNER DASHBOARD</h2>
+  <p class="small">Verified platform owner</p>
+  <p id="ownerEmail"></p>
+
+  <div class="stat">
+   <div class="small">Owner Commission</div>
+   <div class="amount">10%</div>
+   <p class="small">Proposed commission setting. Not a real payment.</p>
+  </div>
+
+  <div class="stat">
+   <div class="small">Account Status</div>
+   <div class="amount green">OWNER ACTIVE</div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Platform Management</h2>
+  <div class="stat">
+   <div class="small">Registered normal users</div>
+   <div class="amount" id="userCount">0</div>
+  </div>
+
+  <h3>User Management</h3>
+  <div id="users" class="small">Loading users...</div>
+  <button class="secondary" id="refreshUsersBtn">REFRESH USERS</button>
+ </div>
+
+ <div class="card">
+  <h2>Platform Settings</h2>
+  <div class="stat">
+   <div class="small">Proposed joining bonus</div>
+   <div class="amount">0.50 USDT</div>
+   <p class="small">Display only. Not credited funds.</p>
+  </div>
+  <div class="stat">
+   <div class="small">Mining</div>
+   <div class="amount">DEMO MODE</div>
+  </div>
+ </div>
+
+ <div class="card">
+  <button class="secondary" id="ownerLogoutBtn">LOGOUT</button>
+ </div>
+
+</div>
+
+<!-- NORMAL USER DASHBOARD -->
 
 <div id="dashboard" class="hidden">
 
@@ -158,11 +181,9 @@ button:disabled{opacity:.5}
 
  <div class="card">
   <h2>Withdrawal Center</h2>
-
   <input id="wallet" placeholder="USDT wallet address">
-  <input id="withdrawAmount" type="number"
-   placeholder="Amount in USDT">
-
+  <input id="withdrawAmount" type="number" min="0.01"
+   step="0.01" placeholder="Amount in USDT">
   <button id="withdrawBtn">SUBMIT DEMO REQUEST</button>
   <p id="withdrawStatus" class="small"></p>
  </div>
@@ -173,35 +194,7 @@ button:disabled{opacity:.5}
 
 </div>
 
-<!-- OWNER DASHBOARD -->
-
-<div id="owner" class="hidden">
-
- <div class="card">
-  <h2>👑 OWNER DASHBOARD</h2>
-
-  <p>Owner: prabheshjatfitla@gmail.com</p>
-
-  <div class="stat">
-   <div class="small">Proposed owner commission</div>
-   <div class="amount">10%</div>
-  </div>
-
-  <p class="small">
-   Display only. No real commission is transferred.
-  </p>
-
-  <h3>User Management</h3>
-  <div id="users" class="small">Loading users...</div>
-
-  <button class="secondary" id="ownerLogoutBtn">LOGOUT</button>
- </div>
-
 </div>
-
-</div>
-
-<!-- FIREBASE -->
 
 <script type="module">
 
@@ -210,7 +203,6 @@ from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
  getAuth,
- createUserWithEmailAndPassword,
  signInWithEmailAndPassword,
  signOut,
  onAuthStateChanged
@@ -228,7 +220,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// YOUR FIREBASE CONFIGURATION
+// FIREBASE CONFIGURATION
 
 const firebaseConfig = {
  apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
@@ -240,21 +232,26 @@ const firebaseConfig = {
  measurementId: "G-223Z3Y1K8C"
 };
 
+// OWNER CONFIGURATION
+
 const OWNER_EMAIL = "prabheshjatfitla@gmail.com";
 
-const $ = id => document.getElementById(id);
+// INITIALIZE
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const $ = id => document.getElementById(id);
+
+let currentOwner = false;
+
 // SCREEN CONTROL
 
 function showOnly(screen){
- ["auth","loading","dashboard","owner"].forEach(id=>{
+ ["auth","loading","owner","dashboard"].forEach(id=>{
   $(id).classList.add("hidden");
  });
-
  $(screen).classList.remove("hidden");
 }
 
@@ -269,160 +266,138 @@ function showSuccess(message){
  $("message").className = "small status green";
 }
 
-// REGISTER
-
-$("registerBtn").addEventListener("click",async()=>{
-
- const email=$("email").value.trim();
- const password=$("password").value;
-
- if(!email||!password){
-  showError("Please enter email and password.");
-  return;
- }
-
- if(password.length<6){
-  showError("Password must contain at least 6 characters.");
-  return;
- }
-
- $("registerBtn").disabled=true;
-
- try{
-
-  const result=await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  await setDoc(doc(db,"users",result.user.uid),{
-   email:email,
-   role:"user",
-   balance:0,
-   createdAt:serverTimestamp()
-  });
-
-  showSuccess("Account created successfully!");
-
- }catch(error){
-
-  showError("Registration error: "+error.message);
-
- }finally{
-
-  $("registerBtn").disabled=false;
-
- }
-
-});
-
 // LOGIN
 
 $("loginBtn").addEventListener("click",async()=>{
 
- const email=$("email").value.trim();
+ const email=$("email").value.trim().toLowerCase();
  const password=$("password").value;
 
- if(!email||!password){
-  showError("Enter your email and password.");
+ if(!email || !password){
+  showError("Please enter your email and password.");
   return;
  }
 
  $("loginBtn").disabled=true;
  showOnly("loading");
- $("loadingMessage").textContent="Signing in...";
+ $("loadingMessage").textContent="Signing in securely...";
 
  try{
-
   await signInWithEmailAndPassword(auth,email,password);
-
  }catch(error){
-
   showError("Login error: "+error.message);
-
  }finally{
-
   $("loginBtn").disabled=false;
-
  }
 
 });
 
-// AUTHENTICATION
+// AUTHENTICATION AND OWNER VERIFICATION
 
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
+  currentOwner=false;
   showOnly("auth");
   return;
  }
 
  showOnly("loading");
- $("loadingMessage").textContent="Checking your account...";
+ $("loadingMessage").textContent="Verifying account permissions...";
 
  try{
 
   const email=String(user.email||"").toLowerCase();
 
-  // CHECK OWNER DOCUMENT
+  // OWNER MUST MATCH EMAIL AND ADMIN DOCUMENT
 
   const adminRef=doc(db,"admins",user.uid);
   const adminSnap=await getDoc(adminRef);
 
+  const adminData=adminSnap.exists()
+   ? adminSnap.data()
+   : {};
+
   const isOwner=
    email===OWNER_EMAIL &&
    adminSnap.exists() &&
-   adminSnap.data().role==="owner";
+   adminData.role==="owner";
 
   if(isOwner){
 
+   currentOwner=true;
+
+   $("ownerEmail").textContent=user.email;
    showOnly("owner");
-   await loadUsers();
+
+   await loadUsers(user.uid);
+   return;
+
+  }
+
+  // OWNER EMAIL MUST NOT FALL BACK TO NORMAL USER
+
+  if(email===OWNER_EMAIL){
+
+   currentOwner=false;
+
+   showError(
+    "Owner access not configured. Check admins collection, document ID and role field."
+   );
+   return;
+
+  }
+
+  // NORMAL USER PROFILE
+
+  const userRef=doc(db,"users",user.uid);
+  const userSnap=await getDoc(userRef);
+
+  if(!userSnap.exists()){
+
+   await setDoc(userRef,{
+    email:user.email,
+    role:"user",
+    balance:0,
+    createdAt:serverTimestamp()
+   });
 
   }else{
 
-   // CHECK USER PROFILE
-
-   const userRef=doc(db,"users",user.uid);
-   let userSnap=await getDoc(userRef);
-
-   if(!userSnap.exists()){
-
-    await setDoc(userRef,{
-     email:user.email,
-     role:"user",
-     balance:0,
-     createdAt:serverTimestamp()
-    });
-
-   }
-
-   $("userEmail").textContent=user.email;
-   showOnly("dashboard");
-
-   if(email===OWNER_EMAIL && !adminSnap.exists()){
-    $("userEmail").textContent=
-     user.email+" (Owner access not configured)";
+   if(userSnap.data().role==="owner"){
+    showError("Owner account configuration requires attention.");
+    return;
    }
 
   }
 
+  currentOwner=false;
+  $("userEmail").textContent=user.email;
+  showOnly("dashboard");
+
  }catch(error){
 
-  // IMPORTANT: NEVER LEAVE A BLANK SCREEN
+  currentOwner=false;
 
   showError(
-   "Account loading error: "+
-   error.message+
-   " Please check Firebase Firestore permissions."
+   "Account verification error: "+
+   error.message
   );
 
  }
 
 });
 
-// OWNER USER LIST
+// OWNER USER MANAGEMENT
 
-async function loadUsers(){
+async function loadUsers(ownerUid){
+
+ if(!currentOwner || auth.currentUser?.uid!==ownerUid){
+  return;
+ }
+
+ $("users").textContent="Loading normal users...";
+ $("userCount").textContent="...";
 
  try{
 
@@ -430,38 +405,70 @@ async function loadUsers(){
 
   $("users").innerHTML="";
 
-  if(snapshot.empty){
-   $("users").textContent="No registered users yet.";
-   return;
-  }
+  let count=0;
 
   snapshot.forEach(item=>{
 
-   const data=item.data();
-   const p=document.createElement("p");
+   // OWNER IS NEVER SHOWN IN NORMAL USER LIST
 
-   p.textContent=
-    (data.email||"Unknown")+" | "+(data.role||"user");
+   if(item.id===ownerUid){
+    return;
+   }
+
+   const data=item.data();
+
+   if(data.role==="owner"){
+    return;
+   }
+
+   count++;
+
+   const p=document.createElement("div");
+   p.className="userrow";
+
+   const email=document.createElement("div");
+   email.textContent=data.email||"Unknown user";
+
+   const role=document.createElement("div");
+   role.className="small";
+   role.textContent="Account type: Normal user";
+
+   p.appendChild(email);
+   p.appendChild(role);
 
    $("users").appendChild(p);
 
   });
 
+  $("userCount").textContent=String(count);
+
+  if(count===0){
+   $("users").textContent="No normal users registered yet.";
+  }
+
  }catch(error){
 
-  $("users").textContent=
-   "User list error: "+error.message;
+  $("users").textContent="User list error: "+error.message;
+  $("userCount").textContent="Unavailable";
 
  }
 
 }
+
+$("refreshUsersBtn").addEventListener("click",()=>{
+
+ if(currentOwner && auth.currentUser){
+  loadUsers(auth.currentUser.uid);
+ }
+
+});
 
 // DEMO MINING
 
 $("miningBtn").addEventListener("click",()=>{
 
  $("miningStatus").textContent=
-  "Demo started. No real USDT is being generated.";
+  "Demo started. No real USDT is generated.";
 
 });
 
@@ -472,10 +479,10 @@ $("withdrawBtn").addEventListener("click",()=>{
  const wallet=$("wallet").value.trim();
  const amount=Number($("withdrawAmount").value);
 
- if(!wallet||!Number.isFinite(amount)||amount<=0){
+ if(!wallet || !Number.isFinite(amount) || amount<=0){
 
   $("withdrawStatus").textContent=
-   "Enter a valid wallet and amount.";
+   "Enter a valid wallet address and amount.";
 
   return;
 
@@ -491,14 +498,11 @@ $("withdrawBtn").addEventListener("click",()=>{
 async function logout(){
 
  try{
-
   await signOut(auth);
+  currentOwner=false;
   showOnly("auth");
-
  }catch(error){
-
   alert("Logout error: "+error.message);
-
  }
 
 }
@@ -506,28 +510,6 @@ async function logout(){
 $("logoutBtn").addEventListener("click",logout);
 $("ownerLogoutBtn").addEventListener("click",logout);
 
-// FIREBASE READY
-
-$("loadingMessage").textContent="Firebase ready.";
-
 </script>
-
-<!-- MODULE LOADING FALLBACK -->
-
-<script>
-setTimeout(function(){
- const loading=document.getElementById("loading");
- const auth=document.getElementById("auth");
- const message=document.getElementById("message");
-
- if(loading && !loading.classList.contains("hidden")){
-  loading.classList.add("hidden");
-  auth.classList.remove("hidden");
-  message.textContent=
-   "Firebase is taking too long to load. Check your internet and refresh the page.";
- }
-},10000);
-</script>
-
 </body>
 </html>
