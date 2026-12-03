@@ -2,48 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRABHA AI - USDT Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRABHA AI | Digital Rewards</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#050817;color:white;
+ margin:0;
+ background:#050817;
+ color:white;
  font-family:Arial,sans-serif;
 }
 header{
- background:#101a35;padding:20px;
- text-align:center;border-bottom:2px solid #d9ad48;
+ background:#101a35;
+ padding:24px 12px;
+ text-align:center;
+ border-bottom:2px solid #d9ad48;
 }
-.logo{font-size:28px;font-weight:bold;color:#e9c66d}
-.sub{color:#9fb9e9;font-size:12px}
-.container{max-width:500px;margin:25px auto;padding:15px}
+.logo{
+ color:#e9c66d;
+ font-size:29px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.sub{color:#a8bde9;font-size:12px;margin-top:7px}
+.container{max-width:480px;margin:25px auto;padding:15px}
 .card{
- background:#101a35;padding:22px;border-radius:16px;
- border:1px solid #25385f;margin-bottom:18px;
+ background:#101a35;
+ border:1px solid #293b61;
+ border-radius:16px;
+ padding:22px;
+ margin-bottom:18px;
 }
 h2{color:#e9c66d}
 input{
- width:100%;padding:14px;margin:8px 0;
- border-radius:9px;border:1px solid #405078;
- background:#071126;color:white;font-size:15px;
+ width:100%;
+ padding:14px;
+ margin:9px 0;
+ background:#071126;
+ border:1px solid #405078;
+ color:white;
+ border-radius:9px;
+ font-size:15px;
 }
 button{
- width:100%;padding:14px;margin-top:10px;
- border:0;border-radius:9px;
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:0;
+ border-radius:9px;
  background:linear-gradient(90deg,#d4a83f,#f5d77b);
- color:#101629;font-weight:bold;font-size:15px;
+ color:#101629;
+ font-weight:bold;
+ font-size:15px;
 }
 .secondary{background:#263c68;color:white}
 .stat{
- background:#08142c;padding:17px;border-radius:12px;
- margin:10px 0;border:1px solid #26385d;
+ background:#08142c;
+ padding:17px;
+ border-radius:12px;
+ margin:12px 0;
+ border:1px solid #26385d;
 }
 .amount{font-size:25px;color:#e9c66d;font-weight:bold}
-.small{font-size:12px;color:#a9b8d7}
+.small{font-size:12px;color:#a9b8d7;line-height:1.6}
 .hidden{display:none}
 .green{color:#65e3a0}
+.red{color:#ff7777}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -53,37 +81,47 @@ button{
 
 <div class="container">
 
+<!-- LOGIN -->
+
 <div id="auth">
  <div class="card">
   <h2>Welcome to PRABHA AI</h2>
   <p>Create your account or login.</p>
+
   <input id="email" type="email" placeholder="Email address">
   <input id="password" type="password" placeholder="Password">
 
-  <button onclick="register()">CREATE ACCOUNT</button>
-  <button class="secondary" onclick="login()">LOGIN</button>
+  <button id="registerBtn">CREATE ACCOUNT</button>
+  <button class="secondary" id="loginBtn">LOGIN</button>
+
   <p id="message" class="small"></p>
  </div>
 </div>
 
+<!-- USER DASHBOARD -->
+
 <div id="dashboard" class="hidden">
 
  <div class="card">
-  <h2>Welcome, <span id="userEmail"></span></h2>
+  <h2>Welcome!</h2>
+  <p id="userEmail" class="small"></p>
   <p class="small">Your PRABHA AI dashboard</p>
  </div>
 
  <div class="card">
   <h2>My Account</h2>
+
   <div class="stat">
-   <div class="small">Displayed reward balance</div>
-   <div class="amount" id="balance">0.00 USDT</div>
+   <div class="small">Demo balance</div>
+   <div class="amount">0.00 USDT</div>
   </div>
+
   <div class="stat">
-   <div class="small">Joining bonus proposal</div>
+   <div class="small">Proposed joining bonus</div>
    <div class="amount">0.50 USDT</div>
-   <div class="small">Illustrative only; not credited funds</div>
+   <p class="small">Illustrative only. Not a credited payment.</p>
   </div>
+
   <div class="stat">
    <div class="small">Mining status</div>
    <div class="amount green">DEMO MODE</div>
@@ -91,65 +129,88 @@ button{
  </div>
 
  <div class="card">
-  <h2>Mining Dashboard</h2>
-  <p>Mining simulation only. No real USDT is generated.</p>
-  <button onclick="startDemo()">START DEMO</button>
+  <h2>Mining Center</h2>
+  <p>Experience the demo mining dashboard.</p>
+  <button id="miningBtn">START DEMO</button>
   <p id="miningStatus" class="small"></p>
  </div>
 
  <div class="card">
-  <h2>Withdrawal Request</h2>
-  <input id="wallet" placeholder="Your USDT wallet address">
+  <h2>Withdrawal Center</h2>
+  <input id="wallet" placeholder="USDT wallet address">
   <input id="withdrawAmount" type="number" placeholder="Amount in USDT">
-  <button onclick="withdraw()">SUBMIT REQUEST</button>
+  <button id="withdrawBtn">SUBMIT DEMO REQUEST</button>
   <p id="withdrawStatus" class="small"></p>
  </div>
 
  <div class="card">
-  <button class="secondary" onclick="logout()">LOGOUT</button>
+  <button class="secondary" id="logoutBtn">LOGOUT</button>
  </div>
 
 </div>
 
+<!-- OWNER DASHBOARD -->
+
 <div id="owner" class="hidden">
+
  <div class="card">
   <h2>👑 OWNER DASHBOARD</h2>
   <p>Owner: prabheshjatfitla@gmail.com</p>
+
   <div class="stat">
-   <div class="small">Proposed owner commission</div>
+   <div class="small">Proposed commission</div>
    <div class="amount">10%</div>
   </div>
-  <p class="small">Commission is a display setting only. No funds are transferred.</p>
+
+  <p class="small">
+   Commission display only. No real funds are transferred.
+  </p>
+
   <h3>User Management</h3>
-  <div id="users">Loading...</div>
-  <button class="secondary" onclick="logout()">LOGOUT</button>
+  <div id="users" class="small">Loading users...</div>
+
+  <button class="secondary" id="ownerLogoutBtn">LOGOUT</button>
  </div>
+
 </div>
 
 </div>
 
 <script type="module">
-import { initializeApp }
+
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc,setDoc,collection,getDocs,
- addDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ collection,
+ getDocs,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-// REPLACE WITH YOUR FIREBASE WEB APP CONFIG
+// FIREBASE CONFIGURATION
+
 const firebaseConfig = {
- apiKey: "YOUR_API_KEY",
+ apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
  authDomain: "prabha-ai-b9c42.firebaseapp.com",
  projectId: "prabha-ai-b9c42",
- storageBucket: "YOUR_STORAGE_BUCKET",
- messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
- appId: "YOUR_APP_ID"
+ storageBucket: "prabha-ai-b9c42.firebasestorage.app",
+ messagingSenderId: "535576106395",
+ appId: "1:535576106395:web:a21e2284ac8ead3d6bfd3e",
+ measurementId: "G-223Z3Y1K8C"
 };
 
 const OWNER_EMAIL = "prabheshjatfitla@gmail.com";
@@ -160,11 +221,23 @@ const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
 
-window.register = async () => {
- try {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  const result = await createUserWithEmailAndPassword(
+function showMessage(message){
+ $("message").textContent = message;
+}
+
+// REGISTER
+
+$("registerBtn").addEventListener("click",async()=>{
+ try{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  if(!email||!password){
+   showMessage("Enter email and password.");
+   return;
+  }
+
+  const result=await createUserWithEmailAndPassword(
    auth,email,password
   );
 
@@ -175,99 +248,147 @@ window.register = async () => {
    createdAt:serverTimestamp()
   });
 
-  $("message").textContent = "Account created successfully!";
- } catch(e) {
-  $("message").textContent = e.message;
- }
-};
+  showMessage("Account created successfully!");
 
-window.login = async () => {
- try {
-  await signInWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
- } catch(e) {
-  $("message").textContent = e.message;
+ }catch(error){
+  showMessage(error.message);
  }
-};
+});
+
+// LOGIN
+
+$("loginBtn").addEventListener("click",async()=>{
+ try{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+
+  await signInWithEmailAndPassword(auth,email,password);
+
+ }catch(error){
+  showMessage(error.message);
+ }
+});
+
+// AUTHENTICATION AND OWNER VERIFICATION
 
 onAuthStateChanged(auth,async user=>{
+
  $("auth").classList.toggle("hidden",!!user);
  $("dashboard").classList.add("hidden");
  $("owner").classList.add("hidden");
 
  if(!user)return;
 
- try {
+ try{
+
   const userRef=doc(db,"users",user.uid);
   const userSnap=await getDoc(userRef);
 
   if(!userSnap.exists()){
+   showMessage("User profile not found.");
    await signOut(auth);
-   $("message").textContent="Account profile not found.";
    return;
   }
 
-  const userData=userSnap.data();
-
   // VERIFY OWNER FROM FIRESTORE
-  const adminSnap=await getDoc(doc(db,"admins",user.uid));
 
-  const isOwner =
+  const adminSnap=await getDoc(
+   doc(db,"admins",user.uid)
+  );
+
+  const isOwner=
    user.email.toLowerCase()===OWNER_EMAIL &&
    adminSnap.exists() &&
    adminSnap.data().role==="owner";
 
   if(isOwner){
+
    $("owner").classList.remove("hidden");
    await loadUsers();
-  } else {
+
+  }else{
+
    $("dashboard").classList.remove("hidden");
    $("userEmail").textContent=user.email;
-   $("balance").textContent=
-    Number(userData.balance||0).toFixed(2)+" USDT";
+
   }
- } catch(e) {
-  $("message").textContent="Access error: "+e.message;
+
+ }catch(error){
+
+  $("message").textContent="Firebase error: "+error.message;
+
  }
+
 });
 
+// LOAD USERS FOR OWNER
+
 async function loadUsers(){
- try {
-  const snap=await getDocs(collection(db,"users"));
+
+ try{
+
+  const snapshot=await getDocs(collection(db,"users"));
+
   $("users").innerHTML="";
-  snap.forEach(item=>{
+
+  snapshot.forEach(item=>{
+
    const data=item.data();
    const p=document.createElement("p");
-   p.textContent=(data.email||"Unknown")+" - "+(data.role||"user");
+
+   p.textContent=
+    (data.email||"Unknown")+" - "+(data.role||"user");
+
    $("users").appendChild(p);
+
   });
- } catch(e) {
-  $("users").textContent="Could not load users: "+e.message;
+
+ }catch(error){
+
+  $("users").textContent=error.message;
+
  }
+
 }
 
-window.startDemo=()=>{
- $("miningStatus").textContent=
- "Demo started. No real mining or earnings.";
-};
+// DEMO MINING
 
-window.withdraw=async()=>{
- const amount=Number($("withdrawAmount").value);
+$("miningBtn").addEventListener("click",()=>{
+ $("miningStatus").textContent=
+  "Demo started. No real mining or USDT earnings.";
+});
+
+// DEMO WITHDRAWAL
+
+$("withdrawBtn").addEventListener("click",()=>{
+
  const wallet=$("wallet").value.trim();
+ const amount=Number($("withdrawAmount").value);
 
  if(!wallet||!Number.isFinite(amount)||amount<=0){
-  $("withdrawStatus").textContent="Enter a valid wallet and amount.";
+
+  $("withdrawStatus").textContent=
+   "Enter a valid wallet address and amount.";
+
   return;
+
  }
 
  $("withdrawStatus").textContent=
- "Demo only: real withdrawal processing is not enabled.";
-};
+  "Demo only. Real withdrawal processing is not enabled.";
 
-window.logout=async()=>{
+});
+
+// LOGOUT
+
+async function logout(){
  await signOut(auth);
-};
+}
+
+$("logoutBtn").addEventListener("click",logout);
+$("ownerLogoutBtn").addEventListener("click",logout);
+
 </script>
+
 </body>
 </html>
