@@ -3,396 +3,384 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#030817">
-<title>PRABHA AI - Rewards Platform</title>
+<meta name="theme-color" content="#080b19">
+<title>PRABHA AI</title>
+
 <style>
 *{box-sizing:border-box}
-:root{--gold:#ffc52e;--gold2:#ff8b00;--blue:#55baff;--line:#17436e;--panel:#061329}
-body{margin:0;background:#020714;color:#fff;font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:linear-gradient(100deg,#030817,#101a30,#020714);border-bottom:2px solid var(--gold);box-shadow:0 5px 25px #ffad0030}
-.brand{display:flex;align-items:center;gap:12px}
-.brandmark{font-size:48px;color:var(--gold);font-weight:1000;text-shadow:0 0 15px orange}
-.logo{font-size:clamp(22px,4vw,38px);font-weight:1000;color:var(--gold);letter-spacing:2px}
-.tagline{font-size:11px;letter-spacing:4px;color:#b9d9ff;margin-top:4px}
-.account{display:flex;align-items:center;gap:12px}
-.avatar{width:54px;height:54px;border-radius:50%;background:#18314f;border:1px solid #63aaff;display:grid;place-items:center;font-size:27px}
-.account-name{font-size:14px;line-height:1.5}
-.gold-button{background:linear-gradient(110deg,#fff0a0,#ffc52e,#ff9200);color:#241700;border:1px solid #ffe17b;border-radius:12px;padding:12px 18px;font-weight:900;box-shadow:0 0 13px #ffb90044}
-.outline-button{background:#071326;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:11px 16px;font-weight:bold}
-main{max-width:1250px;margin:auto;padding:16px 20px 35px}
-.card{background:linear-gradient(145deg,#08172e,#020a19);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 8px 24px #0008}
-h2{font-size:19px;margin:0 0 12px}
-small,.muted{color:#a9c8e9}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
-.stat{min-width:0;display:flex;align-items:center;gap:12px;padding:17px;background:linear-gradient(145deg,#081a32,#020b1a);border:1px solid #194c79;border-radius:15px}
-.stat-icon{width:45px;height:45px;flex:none;border:1px solid #b17a1a;border-radius:50%;display:grid;place-items:center;font-size:23px;background:#10213a}
-.stat-label{font-size:13px;color:#c6def9}
-.stat-value{font-size:clamp(20px,3vw,30px);font-weight:900;margin-top:7px;overflow-wrap:anywhere}
-.stat-sub{color:var(--gold);font-size:13px;margin-top:5px}
-.hero{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:14px;align-items:center;min-height:390px;padding:20px;margin-bottom:16px;overflow:hidden;background:radial-gradient(ellipse at center,#271c10 0%,#09152a 48%,#020817 100%);border:1px solid #d49b25;border-radius:18px;position:relative}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 80%,#ff79002a,transparent 55%)}
-.hero>*{position:relative}
-.timer-box,.reward-box{border:1px solid #24537d;background:#020b1bdc;border-radius:16px;padding:16px;margin:12px 0}
-.timer-title{font-size:13px;color:#91cfff}
-.timer-value{font-size:26px;font-weight:900;margin:8px 0}
-.pill{display:inline-block;padding:5px 11px;border-radius:20px;background:#064a38;color:#65ffc0;font-size:11px}
-.waiting{background:#203957;color:#d9eaff}
-.coin-stage{text-align:center}
-.coin{width:230px;height:230px;max-width:60vw;max-height:60vw;margin:12px auto 25px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 25%,#fff9bb 0%,#ffd94d 15%,#d78a08 42%,#754000 66%,#ffcb39 80%,#754000 100%);border:8px double #ffe88b;box-shadow:0 0 12px #ffc52e,0 0 30px #ff9800,0 0 70px #ff6100a8,inset 0 0 20px #fff4a5}
-.coin:before{content:"";position:absolute;inset:10px;border:3px solid #ffe68a;border-radius:50%;box-shadow:inset 0 0 20px #fff1a0}
-.coin:after{content:"";position:absolute;inset:19px;border:1px dashed #fff0a0;border-radius:50%}
-.coin-letter{font-size:145px;font-weight:1000;color:#ffb600;text-shadow:3px 4px 0 #7a3900,-2px -2px 2px #fff2a0,0 0 20px #fff}
-.coin-fire{position:absolute;top:17px;font-size:48px;z-index:2;filter:drop-shadow(0 0 12px #ff3b00)}
-.coin-caption{color:var(--gold);font-weight:900;letter-spacing:3px}
-.tap-button{width:100%;max-width:460px;padding:18px 12px;font-size:22px;font-weight:1000;color:#261800;border:3px solid #ffdf65;border-radius:13px;background:linear-gradient(110deg,#ff9d00,#ffe85b,#ff9d00);box-shadow:0 0 20px #ff9800a0}
-.tap-button:disabled{opacity:.5;cursor:not-allowed}
-.reward-box{padding:20px}
-.reward-number{font-size:25px;font-weight:900;color:var(--gold);margin-top:10px}
-.below{display:grid;grid-template-columns:1fr 1.7fr;gap:15px;margin-bottom:16px}
-.heading{font-size:19px;font-weight:bold;margin-bottom:13px}
-.heading span{color:var(--gold);margin-right:8px}
-.plan-active{display:inline-block;background:#10264b;border-radius:20px;padding:8px 13px;font-size:12px}
-.progress-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #1a4b78;border-radius:14px;padding:13px}
-.progress-item{padding:8px 12px;border-right:1px solid #245079}
-.progress-item:last-child{border:0}
-.progress-item strong{display:block;font-size:21px;margin:9px 0}
-.features{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.feature{text-align:center;padding:16px 9px;background:#030e20;border:1px solid #16416a;border-radius:14px}
-.feature-icon{font-size:27px;margin-bottom:10px;color:#47e6ae}
-.feature h3{font-size:14px;margin:5px 0}
-.feature p{font-size:12px;line-height:1.5;color:#b7d5f5}
-.status{display:inline-block;color:#57f5a7;border:1px solid #13d68c;border-radius:20px;padding:7px 12px;font-size:11px;margin-top:8px}
-.membership{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:12px;align-items:stretch;border-color:#9c792b;margin-bottom:16px}
-.plan{text-align:center;padding:15px 10px;background:#061329;border:1px solid #235a8d;border-radius:14px}
-.plan:nth-child(n+3){border-color:#d6a32e}
-.plan h3{font-size:25px;color:var(--gold);margin:4px}
-.plan p{font-size:12px;line-height:1.6;color:#d5e6fa;min-height:34px}
-.plan button{width:100%;margin-top:7px}
-.plan-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;grid-column:1/-1}
-.footer-strip{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:14px 18px;margin-bottom:15px}
-.bottom{position:sticky;bottom:0;display:flex;justify-content:space-around;gap:5px;background:#020817;border-top:1px solid #b98729;padding:9px;z-index:5}
-.bottom button{background:transparent;color:#cbdcf4;padding:8px 13px;font-size:12px}
-.bottom button span{display:block;font-size:23px;margin-bottom:5px}
-.bottom button.active{color:var(--gold)}
-.auth{max-width:430px;margin:50px auto;text-align:center}
-input{width:100%;padding:14px;margin:7px 0;background:#030b19;color:white;border:1px solid #315477;border-radius:10px}
-.full{width:100%;margin-top:9px}
-.notice{font-size:12px;color:#b9d4f1;line-height:1.5;margin-top:12px}
-footer{text-align:center;color:#647e9e;font-size:11px;padding:20px}
-@media(max-width:850px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .hero{grid-template-columns:1fr 1.3fr 1fr;padding:12px;gap:6px}
- .coin{width:180px;height:180px}
- .coin-letter{font-size:110px}
- .below{grid-template-columns:1fr}
- .features{grid-template-columns:repeat(3,1fr)}
- .membership{grid-template-columns:repeat(2,1fr)}
- .membership-intro{grid-column:1/-1}
- .plan-list{grid-template-columns:repeat(2,1fr)}
+body{
+ margin:0;background:#080b19;color:white;
+ font-family:Arial,sans-serif;
 }
-@media(max-width:560px){
- header{padding:11px}
- .brandmark{font-size:34px}
- .logo{font-size:21px}
- .tagline{font-size:8px;letter-spacing:2px}
- .avatar{width:38px;height:38px;font-size:19px}
- .account-name{font-size:11px}
- .account .gold-button{padding:8px;font-size:11px}
- main{padding:11px}
- .stats{gap:7px}
- .stat{padding:10px;gap:7px}
- .stat-icon{width:34px;height:34px;font-size:18px}
- .stat-label{font-size:10px}
- .stat-value{font-size:20px}
- .stat-sub{font-size:11px}
- .hero{grid-template-columns:1fr 1fr;min-height:0;padding:10px}
- .coin-stage{grid-column:1/-1;grid-row:1}
- .coin{width:190px;height:190px}
- .coin-letter{font-size:120px}
- .coin-fire{font-size:40px}
- .hero-left{grid-column:1}
- .hero-right{grid-column:2}
- .timer-box,.reward-box{padding:10px;margin:5px 0}
- .timer-value{font-size:20px}
- .timer-title{font-size:11px}
- .reward-box{font-size:12px}
- .reward-number{font-size:20px}
- .tap-button{font-size:18px;padding:15px}
- .features{grid-template-columns:repeat(2,1fr)}
- .membership{grid-template-columns:1fr 1fr;padding:12px}
- .plan-list{grid-template-columns:1fr 1fr}
- .progress-item{padding:6px}
- .progress-item strong{font-size:17px}
- .progress-item small{font-size:10px}
- .bottom button{font-size:10px;padding:6px 4px}
- .bottom button span{font-size:20px}
+header{
+ padding:20px;text-align:center;
+ background:#101a35;border-bottom:1px solid #26385d;
 }
+h1{color:#69e5ff;letter-spacing:3px}
+.subtitle{color:#aab8d3;font-size:13px}
+main{max-width:480px;margin:auto;padding:18px}
+.card{
+ background:#121c34;border:1px solid #293b60;
+ border-radius:15px;padding:20px;margin-bottom:15px;
+}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid #405273;border-radius:9px;
+ background:#091326;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:14px;margin:7px 0;
+ border:0;border-radius:9px;
+ background:#20bde7;color:#06101c;
+ font-weight:bold;font-size:15px;
+}
+.secondary{background:#263b60;color:white}
+.plan{
+ border:1px solid #344c76;
+ border-radius:10px;padding:13px;margin:9px 0;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.hidden{display:none}
+.status{color:#69e5ff;text-align:center}
+.big{font-size:38px;text-align:center;color:#69e5ff}
+small{color:#aab8d3}
+#message{color:#ffbd70;text-align:center}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="brand">
-  <div class="brandmark">🔥P</div>
-  <div>
-   <div class="logo">PRABHA AI</div>
-   <div class="tagline">REWARDS PLATFORM</div>
-  </div>
- </div>
- <div class="account">
-  <div class="avatar">👤</div>
-  <div class="account-name">
-   Welcome,<br><b id="headerName">Member</b> 👑<br>
-   <small id="headerEmail"></small>
-  </div>
-  <button class="outline-button" id="logoutBtn">⏻ Logout</button>
- </div>
+<h1>PRABHA AI</h1>
+<div class="subtitle">SMART TAPPING PLATFORM</div>
 </header>
 
 <main>
-<section id="authSection" class="card auth">
- <div class="logo">🔥 PRABHA AI</div>
- <p class="muted">Tap • Earn • Grow</p>
- <h2>Welcome to PRABHA AI</h2>
- <input id="name" placeholder="Full name">
- <input id="email" type="email" placeholder="Email address">
- <input id="password" type="password" placeholder="Password">
- <button class="gold-button full" id="loginBtn">LOGIN</button>
- <button class="outline-button full" id="registerBtn">CREATE ACCOUNT</button>
- <button class="outline-button full" id="googleBtn">🌐 CONTINUE WITH GOOGLE</button>
- <p id="authMessage" class="muted"></p>
+
+<!-- AUTHENTICATION -->
+<section id="auth">
+
+<div class="card">
+<h2>Welcome to PRABHA AI</h2>
+<p class="subtitle">Login or create your account</p>
+
+<input id="email" type="email"
+placeholder="Email address" autocomplete="email">
+
+<input id="password" type="password"
+placeholder="Password" autocomplete="current-password">
+
+<button id="loginBtn">LOGIN</button>
+<button id="registerBtn" class="secondary">
+CREATE ACCOUNT
+</button>
+
+<button id="googleBtn" class="secondary">
+CONTINUE WITH GOOGLE
+</button>
+
+<p id="message"></p>
+</div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
- <div class="stats">
-  <div class="stat">
-   <div class="stat-icon">🪙</div>
-   <div><div class="stat-label">Coin Balance</div><div class="stat-value" id="balance">0</div><div class="stat-sub">≈ ₹<span id="balanceValue">0.00</span></div></div>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">📈</div>
-   <div><div class="stat-label">Total Earned Today</div><div class="stat-value" id="todayEarned">0</div><div class="stat-sub">≈ ₹<span id="todayValue">0.00</span></div></div>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">🗓️</div>
-   <div><div class="stat-label">Monthly Earnings</div><div class="stat-value" id="monthlyEarned">0</div><div class="stat-sub">≈ ₹<span id="monthlyValue">0.00</span></div></div>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">👛</div>
-   <div><div class="stat-label">Wallet Balance</div><div class="stat-value">₹<span id="walletValue">0.00</span></div><button class="gold-button" disabled>Withdraw</button></div>
-  </div>
- </div>
 
- <section class="hero">
-  <div class="hero-left">
-   <div class="timer-box">
-    <div class="timer-title">◷ Play Time</div>
-    <div class="timer-value" id="playTimer">30:00</div>
-    <span class="pill" id="playStatus">Active</span>
-   </div>
-   <div class="timer-box">
-    <div class="timer-title">☕ Break Time</div>
-    <div class="timer-value" id="breakTimer">30:00</div>
-    <span class="pill waiting" id="breakStatus">Waiting</span>
-   </div>
-  </div>
+<div class="card">
+<h2>Welcome!</h2>
+<p id="userEmail" class="subtitle"></p>
+<p id="role" class="status">USER ACCOUNT</p>
+</div>
 
-  <div class="coin-stage">
-   <div class="coin">
-    <span class="coin-fire">🔥</span>
-    <span class="coin-letter">P</span>
-   </div>
-   <div class="coin-caption">PRABHA AI COIN</div>
-   <p><button class="tap-button" id="tapBtn">☝ TAP TO MINE</button></p>
-   <small id="tapMessage">Rewards require secure server verification.</small>
-  </div>
+<div class="card">
+<h3>Tapping Game</h3>
+<div id="gameStatus" class="status">
+READY TO PLAY
+</div>
 
-  <div class="hero-right">
-   <div class="reward-box">
-    <b>☝ TAP REWARD</b>
-    <div class="reward-number">1 Coin</div>
-    <small>≈ ₹0.01 (proposed display rate)</small>
-   </div>
-   <div class="reward-box">
-    <div class="reward-number">⚡ Keep Tapping</div>
-    <small>Build your progress!</small>
-   </div>
-  </div>
- </section>
+<div id="timer" class="big">30:00</div>
 
- <section class="below">
-  <div class="card">
-   <div class="heading"><span>👑</span>Mining Plan</div>
-   <p>Active Plan: <span class="plan-active">Free Member</span></p>
-   <p>Play 30 min + Break 30 min</p>
-   <button class="outline-button" onclick="showSection('plans')">Upgrade Plan ❯</button>
-  </div>
-  <div class="card">
-   <div class="heading"><span>📊</span>Your Progress</div>
-   <div class="progress-grid">
-    <div class="progress-item"><small>Today</small><strong id="progressToday">0</strong><small>≈ ₹0.00</small></div>
-    <div class="progress-item"><small>This Month</small><strong id="progressMonth">0</strong><small>≈ ₹0.00</small></div>
-    <div class="progress-item"><small>Total Coins</small><strong id="progressTotal">0</strong><small>≈ ₹0.00</small></div>
-   </div>
-  </div>
- </section>
+<button id="playBtn">START PLAYING</button>
+<button id="tapBtn" class="hidden">
+TAP NOW
+</button>
 
- <section class="features">
-  <div class="feature"><div class="feature-icon">🛡️</div><h3>PAN Verification</h3><p>Required for salary eligibility</p><span class="status">Verification pending</span></div>
-  <div class="feature"><div class="feature-icon">🗓️</div><h3>Monthly Salary</h3><p>Payment schedule subject to approval</p><span class="status">Not activated</span></div>
-  <div class="feature"><div class="feature-icon">₹</div><h3>Minimum Salary</h3><p>₹1,000 eligibility threshold</p><span class="status">Subject to terms</span></div>
-  <div class="feature"><div class="feature-icon">🧾</div><h3>GST</h3><p>Tax treatment as applicable</p><span class="status">Review required</span></div>
-  <div class="feature" id="ownerCard">
-   <div class="feature-icon">👑</div><h3>Owner Privileges</h3>
-   <p>10% commission setting<br>Owner account controls</p>
-   <span class="status">Owner only</span>
-  </div>
- </section>
+<p class="status">
+Free access: 30 minutes play / 30 minutes break
+</p>
+<p id="tapCount" class="status">Taps: 0</p>
+</div>
 
- <section class="card membership" id="plans">
-  <div class="membership-intro">
-   <div class="heading"><span>👑</span>Membership Plans</div>
-   <small>Choose your membership plan.</small>
-  </div>
-  <div class="plan">
-   <h3>FREE</h3><p>30 min play<br>30 min break</p>
-   <button class="outline-button" disabled>Active</button>
-  </div>
-  <div class="plan">
-   <h3>₹99</h3><p>1 day membership<br>Max 10 hrs/day</p>
-   <button class="gold-button" disabled>Coming Soon</button>
-  </div>
-  <div class="plan">
-   <h3>₹299</h3><p>3 days membership<br>Max 10 hrs/day</p>
-   <button class="gold-button" disabled>Coming Soon</button>
-  </div>
-  <div class="plan-list">
-   <div class="plan"><h3>₹499</h3><p>Duration to be confirmed<br>Max 10 hrs/day</p><button class="gold-button" disabled>Coming Soon</button></div>
-   <div class="plan"><h3>₹999</h3><p>Duration to be confirmed<br>Max 10 hrs/day</p><button class="gold-button" disabled>Coming Soon</button></div>
-   <div class="plan"><h3>₹1,999</h3><p>Duration to be confirmed<br>Max 10 hrs/day</p><button class="gold-button" disabled>Coming Soon</button></div>
-   <div class="plan"><h3>10%</h3><p>Owner commission setting</p><button class="outline-button" disabled>Owner</button></div>
-   <div class="plan"><h3>Secure</h3><p>Server-verified rewards</p><button class="outline-button" disabled>Required</button></div>
-  </div>
-  <p class="notice" style="grid-column:1/-1">Membership purchases and reward credits will be enabled after secure payment and backend verification. No earnings are guaranteed.</p>
- </section>
+<div class="card">
+<h3>Membership Plans</h3>
 
- <section class="card footer-strip">
-  <div>🛡️ <b>Secure & Trusted</b><br><small>Protecting your account information</small></div>
-  <div>👥 <b>Earn • Grow • Progress</b><br><small>Together for a better tomorrow</small></div>
-  <div class="logo">🔥 PRABHA AI</div>
- </section>
+<div class="plan"><span>Plan 1</span><b>₹99</b></div>
+<div class="plan"><span>Plan 2</span><b>₹299</b></div>
+<div class="plan"><span>Plan 3</span><b>₹499</b></div>
+<div class="plan"><span>Plan 4</span><b>₹999</b></div>
+<div class="plan"><span>Plan 5</span><b>₹1,999</b></div>
 
- <section class="card hidden" id="ownerPanel">
-  <h2>👑 Owner Dashboard</h2>
-  <p>Owner account recognized.</p>
-  <p>Commission configuration: 10%</p>
-  <p class="muted">Finance reporting will appear after secure backend deployment.</p>
- </section>
+<p class="subtitle">
+Paid membership activation is currently unavailable.
+Payment verification must be configured securely.
+</p>
+</div>
+
+<div id="ownerPanel" class="card hidden">
+<h2>OWNER DASHBOARD</h2>
+<p>Owner account verified.</p>
+<p>PRABHA AI administration</p>
+</div>
+
+<button id="logoutBtn" class="secondary">LOGOUT</button>
+
 </section>
 </main>
 
-<nav class="bottom hidden" id="bottomNav">
- <button class="active" onclick="showSection('home')"><span>🏠</span>Home</button>
- <button onclick="showSection('mining')"><span>⛏️</span>Mining</button>
- <button onclick="showSection('wallet')"><span>👛</span>Wallet</button>
- <button onclick="showSection('team')"><span>👥</span>Team</button>
- <button onclick="showSection('profile')"><span>👤</span>Profile</button>
-</nav>
-<footer>PRABHA AI © 2026 · Rewards Platform</footer>
-
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
 import {
- getAuth,onAuthStateChanged,signInWithEmailAndPassword,
- createUserWithEmailAndPassword,updateProfile,signOut,
- GoogleAuthProvider,signInWithRedirect,getRedirectResult
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
 
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ GoogleAuthProvider,
+ signInWithRedirect,
+ getRedirectResult,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+// EXISTING FIREBASE PROJECT
 const firebaseConfig = {
-  apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342kXJbag",
-  authDomain: "prabha-ai-b9c42.firebaseapp.com",
-  projectId: "prabha-ai-b9c42",
-  storageBucket: "prabha-ai-b9c42.firebasestorage.app",
-  messagingSenderId: "535576106395",
-  appId: "1:535576106395:web:a21e2284ac8ead3d6bfd3e",
-  measurementId: "G-223Z3Y1K8C"
+ apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
+ authDomain: "prabha-ai-b9c42.firebaseapp.com",
+ projectId: "prabha-ai-b9c42",
+ storageBucket: "prabha-ai-b9c42.firebasestorage.app",
+ messagingSenderId: "535576106395",
+ appId: "1:535576106395:web:a21e2284ac8ead3d6bfd3e",
+ measurementId: "G-223Z3Y1K8C"
 };
-const OWNER_UID="CqpAg8IjheQS760k8jIwoZaowTK2";
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
-let currentUser=null,playSeconds=1800,breakSeconds=1800,inBreak=false,timer=null;
 
-$("loginBtn").onclick=async()=>{
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(e){$("authMessage").textContent=e.message}
-};
-$("registerBtn").onclick=async()=>{
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+const OWNER_UID = "CqpAg8IjheQS760k8jIwoZaowTK2";
+
+const $ = id => document.getElementById(id);
+
+function showMessage(msg){
+ $("message").textContent = msg;
+}
+
+function showDashboard(user){
+ $("auth").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("userEmail").textContent = user.email || "Google user";
+}
+
+async function saveUser(user){
+ const userRef = doc(db,"users",user.uid);
+ const snap = await getDoc(userRef);
+
+ if(!snap.exists()){
+  await setDoc(userRef,{
+   email:user.email || "",
+   role:"user",
+   balance:0,
+   createdAt:serverTimestamp()
+  });
+ }
+}
+
+async function checkOwner(user){
+ const adminRef = doc(db,"admins",user.uid);
+ const snap = await getDoc(adminRef);
+
+ if(user.uid === OWNER_UID &&
+    snap.exists() &&
+    snap.data().role === "owner"){
+  $("ownerPanel").classList.remove("hidden");
+  $("role").textContent = "OWNER VERIFIED";
+ }else{
+  $("ownerPanel").classList.add("hidden");
+  $("role").textContent = "USER ACCOUNT";
+ }
+}
+
+async function finishLogin(user){
  try{
-  const n=$("name").value.trim(),e=$("email").value.trim(),p=$("password").value;
-  if(!n||!e||p.length<6)throw Error("Enter your name, email and password (minimum 6 characters).");
-  const result=await createUserWithEmailAndPassword(auth,e,p);
-  await updateProfile(result.user,{displayName:n});
- }catch(e){$("authMessage").textContent=e.message}
-};
-$("googleBtn").onclick=async()=>{
- try{await signInWithRedirect(auth,new GoogleAuthProvider())}
- catch(e){$("authMessage").textContent=e.message}
-};
-try{await getRedirectResult(auth)}catch(e){$("authMessage").textContent=e.message}
-$("logoutBtn").onclick=()=>signOut(auth);
+  await saveUser(user);
+  showDashboard(user);
+  await checkOwner(user);
+ }catch(error){
+  showMessage("Database error: "+error.code);
+ }
+}
 
-function fmt(s){
- return Math.floor(s/60).toString().padStart(2,"0")+":"+Math.max(0,s%60).toString().padStart(2,"0");
+// EMAIL LOGIN
+$("loginBtn").onclick = async ()=>{
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!email || !password){
+  showMessage("Enter email and password");
+  return;
+ }
+
+ try{
+  const result = await signInWithEmailAndPassword(
+   auth,email,password
+  );
+  await finishLogin(result.user);
+ }catch(error){
+  showMessage(error.code);
+ }
+};
+
+// REGISTRATION
+$("registerBtn").onclick = async ()=>{
+ const email = $("email").value.trim();
+ const password = $("password").value;
+
+ if(!email || password.length < 6){
+  showMessage("Enter email and password (minimum 6 characters)");
+  return;
+ }
+
+ try{
+  const result = await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+  await finishLogin(result.user);
+ }catch(error){
+  showMessage(error.code);
+ }
+};
+
+// GOOGLE LOGIN
+$("googleBtn").onclick = async ()=>{
+ try{
+  await signInWithRedirect(auth,provider);
+ }catch(error){
+  showMessage(error.code);
+ }
+};
+
+getRedirectResult(auth).catch(error=>{
+ showMessage(error.code);
+});
+
+// AUTOMATIC LOGIN CHECK
+onAuthStateChanged(auth,async user=>{
+ if(user){
+  await finishLogin(user);
+ }else{
+  $("auth").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+ }
+});
+
+// LOGOUT
+$("logoutBtn").onclick = async ()=>{
+ try{
+  stopGame();
+  await signOut(auth);
+ }catch(error){
+  alert(error.message);
+ }
+};
+
+// TAPPING GAME
+let remaining = 1800;
+let playing = false;
+let breakMode = false;
+let interval = null;
+let taps = 0;
+
+function displayTime(){
+ const min = Math.floor(remaining/60);
+ const sec = remaining%60;
+ $("timer").textContent =
+  String(min).padStart(2,"0")+":"+
+  String(sec).padStart(2,"0");
 }
-function renderTimer(){
- $("playTimer").textContent=fmt(playSeconds);
- $("breakTimer").textContent=fmt(breakSeconds);
- $("playStatus").textContent=inBreak?"Paused":"Active";
- $("breakStatus").textContent=inBreak?"Active":"Waiting";
- $("tapBtn").disabled=inBreak;
- $("tapBtn").textContent=inBreak?"BREAK TIME":"☝ TAP TO MINE";
+
+function stopGame(){
+ clearInterval(interval);
+ interval = null;
+ playing = false;
+ $("tapBtn").classList.add("hidden");
+ $("playBtn").classList.remove("hidden");
 }
+
 function startTimer(){
- if(timer)clearInterval(timer);
- timer=setInterval(()=>{
-  if(inBreak){
-   breakSeconds--;
-   if(breakSeconds<=0){inBreak=false;playSeconds=1800;breakSeconds=1800}
-  }else{
-   playSeconds--;
-   if(playSeconds<=0)inBreak=true;
+ clearInterval(interval);
+ interval = setInterval(()=>{
+  remaining--;
+  displayTime();
+
+  if(remaining <= 0){
+   stopGame();
+
+   if(!breakMode){
+    breakMode = true;
+    remaining = 1800;
+    $("gameStatus").textContent =
+     "BREAK TIME - PLEASE REST";
+    displayTime();
+    $("playBtn").textContent = "START AFTER BREAK";
+   }else{
+    breakMode = false;
+    remaining = 1800;
+    $("gameStatus").textContent =
+     "BREAK COMPLETE - READY";
+    displayTime();
+    $("playBtn").textContent = "START PLAYING";
+   }
   }
-  renderTimer();
  },1000);
 }
-function setCoins(balance){
- const n=Number(balance)||0;
- const rupees=(n*.01).toFixed(2);
- $("balance").textContent=n.toLocaleString("en-IN");
- $("balanceValue").textContent=rupees;
- $("walletValue").textContent=rupees;
- $("progressTotal").textContent=n.toLocaleString("en-IN");
-}
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- $("authSection").classList.toggle("hidden",!!user);
- $("dashboard").classList.toggle("hidden",!user);
- $("bottomNav").classList.toggle("hidden",!user);
- if(!user){if(timer)clearInterval(timer);return}
- $("headerName").textContent=user.displayName||"Member";
- $("headerEmail").textContent=user.email||"";
- $("ownerPanel").classList.toggle("hidden",user.uid!==OWNER_UID);
- $("ownerCard").classList.toggle("hidden",user.uid!==OWNER_UID);
- try{
-  const snap=await getDoc(doc(db,"users",user.uid));
-  if(snap.exists()){
-   const d=snap.data();
-   $("headerName").textContent=d.name||user.displayName||"Member";
-   setCoins(d.balance||0);
-   $("todayEarned").textCo
+
+$("playBtn").onclick = ()=>{
+ if(!auth.currentUser) return;
+
+ if(breakMode){
+  $("gameStatus").textContent =
+   "PLEASE COMPLETE YOUR 30-MINUTE BREAK";
+  return;
+ }
+
+ playing = true;
+ $("playBtn").classList.add("hidden");
+ $("tapBtn").classList.remove("hidden");
+ $("gameStatus").textContent = "PLAYING";
+ startTimer();
+};
+
+$("tapBtn").onclick = ()=>{
+ if(!playing || breakMode) return;
+
+ taps++;
+ $("tapCount").textContent = "Taps: "+taps;
+};
+
+displayTime();
+
+</script>
+</body>
+</html>
