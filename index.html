@@ -3,171 +3,576 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b19">
-<title>PRABHA AI</title>
+<meta name="theme-color" content="#050817">
+<title>PRABHA AI - Rewards Platform</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b19;color:#fff;font-family:Arial,sans-serif}
-header{padding:18px 20px;background:#10172b;border-bottom:1px solid #303b50;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;color:#f7c95c;letter-spacing:2px}
-small,.muted{color:#a5aec3}
-main{max-width:850px;margin:auto;padding:18px}
-.card{background:#121b30;border:1px solid #293650;border-radius:17px;padding:20px;margin-bottom:16px}
-h2{font-size:19px;margin:0 0 15px}
-h3{color:#f7c95c}
-input{width:100%;padding:14px;margin:7px 0;background:#080f20;border:1px solid #35445f;border-radius:10px;color:white;font-size:15px}
-button{border:0;border-radius:10px;padding:13px 17px;font-weight:bold;cursor:pointer}
-.primary{background:linear-gradient(120deg,#f5c65a,#d99a28);color:#17120a}
-.secondary{background:#253550;color:white}
+:root{
+ --gold:#ffca36;
+ --gold2:#ff8c00;
+ --blue:#00cfff;
+ --purple:#a855f7;
+ --bg:#030611;
+ --panel:#091326;
+ --line:#183b5d;
+ --muted:#a9bed5;
+}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% 30%,#14203a 0%,#050817 55%,#02040b 100%);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ padding:17px 16px;
+ background:linear-gradient(110deg,#080d1b,#11172b,#030711);
+ border-bottom:2px solid var(--gold);
+ box-shadow:0 4px 25px #ffb30022;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ font-size:clamp(21px,5vw,32px);
+ font-weight:1000;
+ letter-spacing:2px;
+ color:var(--gold);
+ text-shadow:0 0 15px #ffae00;
+}
+.tagline{
+ color:#d7e6ff;
+ font-size:10px;
+ letter-spacing:4px;
+ margin-top:4px;
+}
+.brand-icon{
+ display:inline-block;
+ font-size:30px;
+ margin-right:5px;
+ filter:drop-shadow(0 0 9px orange);
+}
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:17px 12px 35px;
+}
+.card{
+ background:linear-gradient(145deg,#101c33,#070e20);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:17px;
+ margin-bottom:15px;
+ box-shadow:0 8px 25px #0008;
+}
+h2{font-size:18px;margin:0 0 12px}
+h3{color:var(--gold)}
+small,.muted{color:var(--muted)}
+input{
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ background:#050b19;
+ border:1px solid #294767;
+ border-radius:10px;
+ color:white;
+}
+button{
+ border:0;
+ border-radius:12px;
+ padding:13px 16px;
+ font-weight:bold;
+}
+.primary{
+ color:#171000;
+ background:linear-gradient(110deg,#fff0a0,#ffc42c,#ff8c00);
+ box-shadow:0 0 16px #ffb30044;
+}
+.secondary{
+ color:white;
+ background:#172743;
+ border:1px solid #315578;
+}
 .danger{background:#622e39;color:white}
 .full{width:100%;margin-top:9px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
-.tabs button{background:#18243a;color:#fff}
-.tabs button.active{background:#eab84b;color:#17120a}
-.balance{font-size:35px;font-weight:900;color:#f7c95c;margin:10px 0}
-.coin-area{text-align:center;padding:20px}
-.coin{width:170px;height:170px;border-radius:50%;margin:18px auto;background:radial-gradient(circle,#fff2ae 0%,#f5c64e 40%,#a76c12 72%,#ffe08a 100%);border:7px double #fff0a6;box-shadow:0 0 35px #dba52b55;display:flex;align-items:center;justify-content:center;color:#684000;font-size:35px;font-weight:900;cursor:pointer;user-select:none;transition:.1s}
-.coin:active{transform:scale(.94)}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#0c1528;border-radius:12px;padding:15px}
-.stat strong{display:block;font-size:20px;color:#f7c95c;margin-top:8px}
-.hidden{display:none!important}
-.notice{padding:12px;border-radius:10px;background:#1b2940;color:#c8d5ed;margin:10px 0;font-size:13px}
-.error{color:#ff8c8c}
-.success{color:#83e5ae}
-hr{border:0;border-top:1px solid #293650;margin:16px 0}
-footer{text-align:center;padding:25px;color:#697891;font-size:12px}
+
+.logout{
+ border:1px solid var(--gold);
+ color:var(--gold);
+ background:#10182b;
+}
+
+.auth{
+ max-width:450px;
+ margin:50px auto;
+ text-align:center;
+}
+
+.welcome{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+}
+.member-name{font-size:20px;font-weight:bold}
+.statgrid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ margin-top:15px;
+}
+.stat{
+ background:linear-gradient(145deg,#101c34,#071020);
+ border:1px solid #183958;
+ border-radius:13px;
+ padding:14px;
+ min-width:0;
+}
+.stat small{font-size:11px}
+.stat strong{
+ display:block;
+ font-size:23px;
+ color:var(--gold);
+ margin-top:8px;
+ overflow-wrap:anywhere;
+}
+.value{
+ color:#70dcff!important;
+ font-size:19px!important;
+}
+
+.tabs{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:15px 0;
+}
+.tabs button{
+ background:#111d34;
+ color:white;
+ border:1px solid #1d3857;
+}
+.tabs button.active{
+ background:linear-gradient(110deg,#ffe38a,#f0a820);
+ color:#211500;
+}
+
+.mining{
+ position:relative;
+ overflow:hidden;
+ text-align:center;
+ border:1px solid #bd8b25;
+ background:
+ radial-gradient(ellipse at 50% 55%,#40240d 0%,#10182d 48%,#050b19 100%);
+ padding:22px 13px;
+}
+.mining:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at 50% 50%,#ff9d001c,transparent 65%);
+ pointer-events:none;
+}
+.mining>*{position:relative}
+.coin-area{padding:10px 0 3px}
+.coin{
+ width:190px;
+ height:190px;
+ max-width:65vw;
+ max-height:65vw;
+ border-radius:50%;
+ margin:18px auto;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ position:relative;
+ background:
+ radial-gradient(circle at 35% 25%,#fff5bc 0%,#ffca37 22%,#b76a05 53%,#442000 75%,#ffdb61 90%,#704000 100%);
+ border:6px double #fff0a0;
+ box-shadow:
+ 0 0 12px #ffb900,
+ 0 0 35px #ff9000,
+ 0 0 75px #ff5e00aa,
+ inset 0 0 20px #fff3a0;
+ color:#572b00;
+ user-select:none;
+ cursor:pointer;
+ transition:transform .12s;
+}
+.coin:before{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:2px solid #fff0a5;
+ border-radius:50%;
+ box-shadow:inset 0 0 12px #ffed8a;
+}
+.coin:active{transform:scale(.92)}
+.coin .fire{
+ font-size:37px;
+ line-height:35px;
+ filter:drop-shadow(0 0 9px #ff5100);
+}
+.coin .letter{
+ font-size:76px;
+ line-height:80px;
+ font-weight:1000;
+ text-shadow:2px 3px 3px #fff0a0;
+}
+.coin-caption{
+ color:var(--gold);
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.tap-reward{
+ display:inline-block;
+ padding:12px 22px;
+ margin:8px;
+ background:#101c32;
+ border:1px solid #9c7023;
+ border-radius:13px;
+}
+.tap-reward strong{
+ display:block;
+ font-size:22px;
+ color:var(--gold);
+ margin-top:5px;
+}
+.mine-button{
+ width:min(90%,420px);
+ padding:18px;
+ font-size:21px;
+ border-radius:15px;
+ margin:12px auto;
+ color:#211400;
+ background:linear-gradient(110deg,#fff4a3,#ffbe17,#ff7900);
+ box-shadow:0 0 20px #ffb30088;
+}
+.mine-button:active{transform:scale(.97)}
+.notice{
+ padding:13px;
+ border-radius:12px;
+ background:#101e35;
+ border:1px solid #234364;
+ color:#d2e5ff;
+ font-size:13px;
+ margin:12px 0;
+}
+.error{color:#ff8989}
+.success{color:#80efb0}
+.balance{
+ font-size:34px;
+ font-weight:900;
+ color:var(--gold);
+ margin:12px 0;
+}
+.section-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:10px;
+}
+.info{
+ text-align:center;
+ padding:16px 8px;
+ background:#091426;
+ border:1px solid #194064;
+ border-radius:15px;
+}
+.info-icon{
+ font-size:26px;
+ margin-bottom:10px;
+}
+.info h3{
+ font-size:13px;
+ color:white;
+ margin:5px 0;
+}
+.info p{
+ font-size:12px;
+ color:#8edfff;
+ line-height:1.6;
+}
+.green{color:#4cffad!important}
+.plans{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+}
+.plan{
+ text-align:center;
+ border:1px solid #31608c;
+ border-radius:15px;
+ padding:15px 8px;
+ background:linear-gradient(145deg,#11213d,#080e1c);
+}
+.plan:nth-child(2){border-color:#e4ac28}
+.plan:nth-child(3){border-color:#a34af5}
+.plan h3{font-size:22px;margin:5px}
+.plan p{font-size:12px;line-height:1.5}
+.plan button{width:100%;padding:11px 5px}
+
+.bottom{
+ display:flex;
+ justify-content:space-around;
+ gap:5px;
+ padding:13px 3px;
+ background:#050a17;
+ border-top:1px solid #bd8b25;
+}
+.bottom button{
+ background:transparent;
+ color:#c9d8ee;
+ padding:8px 5px;
+ font-size:12px;
+}
+.bottom button span{
+ display:block;
+ font-size:22px;
+ margin-bottom:5px;
+}
+.bottom button.active{color:var(--gold)}
+
+.owner-panel{
+ border:1px solid #d8a52e;
+ background:#111a2c;
+}
+footer{
+ text-align:center;
+ color:#71839d;
+ font-size:11px;
+ padding:22px;
+}
+
+@media(max-width:650px){
+ .section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .statgrid{gap:8px}
+ .stat{padding:11px}
+ .stat strong{font-size:20px}
+ .card{padding:14px}
+ .plans{gap:6px}
+ .plan{padding:12px 5px}
+ .plan p{font-size:11px}
+ .plan h3{font-size:19px}
+ header{padding:13px 11px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div>
-<div class="logo">PRABHA AI</div>
-<small>REWARDS PLATFORM</small>
-</div>
-<button class="secondary" id="logoutBtn" onclick="logout()" hidden>Logout</button>
+ <div>
+  <div class="logo"><span class="brand-icon">🔥</span>PRABHA AI</div>
+  <div class="tagline">REWARDS PLATFORM</div>
+ </div>
+ <button class="logout hidden" id="logoutBtn" onclick="logout()">Logout</button>
 </header>
 
 <main>
 
-<!-- AUTHENTICATION -->
-<section id="authSection" class="card">
-<h2 id="authTitle">Welcome to PRABHA AI</h2>
-<p class="muted">Sign in or create your account.</p>
+<!-- LOGIN -->
+<section id="authSection" class="card auth">
+ <div class="logo">🔥 PRABHA AI</div>
+ <p class="muted">Tap • Earn • Grow</p>
+ <h2 id="authTitle">Welcome to PRABHA AI</h2>
+ <p class="muted">Sign in or create your account.</p>
 
-<input id="name" placeholder="Full name" autocomplete="name">
-<input id="email" type="email" placeholder="Email address" autocomplete="email">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+ <input id="name" placeholder="Full name" autocomplete="name">
+ <input id="email" type="email" placeholder="Email address" autocomplete="email">
+ <input id="password" type="password" placeholder="Password" autocomplete="current-password">
 
-<button class="primary full" onclick="login()">LOGIN</button>
-<button class="secondary full" onclick="register()">CREATE ACCOUNT</button>
-
-<p id="authMessage" class="error"></p>
+ <button class="primary full" onclick="login()">LOGIN</button>
+ <button class="secondary full" onclick="register()">CREATE ACCOUNT</button>
+ <p id="authMessage" class="error"></p>
 </section>
 
-<!-- APPLICATION -->
+<!-- MEMBER APPLICATION -->
 <section id="appSection" class="hidden">
 
-<div class="card">
-<h2>Welcome, <span id="userName">User</span> 👋</h2>
-<p class="muted" id="userEmail"></p>
-<div class="statgrid">
-<div class="stat">
-<small>PRABHA BALANCE</small>
-<strong id="balance">0</strong>
-</div>
-<div class="stat">
-<small>COIN VALUE</small>
-<strong>₹0.01</strong>
-</div>
-</div>
-</div>
+ <div class="card">
+  <div class="welcome">
+   <div>
+    <div class="member-name">Welcome, <span id="userName">Member</span> 👋</div>
+    <small id="userEmail"></small>
+   </div>
+   <div style="font-size:30px">👑</div>
+  </div>
 
-<div class="tabs">
-<button class="active" onclick="showTab('mine',this)">Mining</button>
-<button onclick="showTab('wallet',this)">Wallet</button>
-<button onclick="showTab('referral',this)">Referral</button>
-</div>
+  <div class="statgrid">
+   <div class="stat">
+    <small>🪙 COIN BALANCE</small>
+    <strong id="balance">0</strong>
+    <small id="balanceValue">≈ ₹0.00</small>
+   </div>
+   <div class="stat">
+    <small>💰 WALLET VALUE</small>
+    <strong class="value">₹<span id="walletValue">0.00</span></strong>
+    <small>Estimated value</small>
+   </div>
+  </div>
+ </div>
 
-<!-- MINING -->
-<div id="mineTab" class="card">
-<h2>PRABHA Coin Mining</h2>
-<p class="muted">Tap the coin to earn rewards.</p>
+ <div class="tabs">
+  <button class="active" onclick="showTab('mine',this)">⛏ Mining</button>
+  <button onclick="showTab('wallet',this)">💳 Wallet</button>
+  <button onclick="showTab('referral',this)">👥 Referral</button>
+ </div>
 
-<div class="coin-area">
-<div class="coin" onclick="tapCoin()">P</div>
-<h3>PRABHA COIN</h3>
-<p class="muted">1 Coin = ₹0.01</p>
-<button class="primary" onclick="tapCoin()">TAP TO MINE</button>
-<p id="tapMessage" class="success"></p>
-</div>
-</div>
+ <!-- MINING -->
+ <div id="mineTab" class="card mining">
+  <h2>🔥 PRABHA COIN MINING</h2>
+  <p class="muted">Tap the flaming coin to earn rewards.</p>
 
-<!-- WALLET -->
-<div id="walletTab" class="card hidden">
-<h2>My Wallet</h2>
-<div class="balance"><span id="walletBalance">0</span> <small>Coins</small></div>
-<p>Estimated value: ₹<span id="walletValue">0.00</span></p>
-<hr>
-<h3>Withdrawals</h3>
-<p class="muted">Withdrawal requests are not yet enabled. Real payouts remain disabled until verification is complete.</p>
-<button class="secondary full" disabled>WITHDRAWAL COMING SOON</button>
-</div>
+  <div class="coin-area">
+   <div class="coin" onclick="tapCoin()">
+    <span class="fire">🔥</span>
+    <span class="letter">P</span>
+   </div>
 
-<!-- REFERRAL -->
-<div id="referralTab" class="card hidden">
-<h2>Referral Program</h2>
-<p>Referral reward</p>
-<div class="balance">₹299</div>
-<p class="muted">Eligible referral rewards are subject to server-side verification and approval.</p>
-<input id="referralCode" readonly placeholder="Your referral code">
-<button class="secondary full" onclick="copyReferral()">COPY REFERRAL CODE</button>
-<p id="refMessage"></p>
-</div>
+   <div class="coin-caption">PRABHA COIN</div>
 
-<!-- OWNER -->
-<div id="ownerSection" class="card hidden">
-<h2>👑 Owner Finance Dashboard</h2>
-<p class="muted">Private administration panel</p>
+   <div class="tap-reward">
+    <small>TAP REWARD</small>
+    <strong>1 COIN</strong>
+    <small>≈ ₹0.01</small>
+   </div>
 
-<div class="statgrid">
-<div class="stat">
-<small>Total Revenue</small>
-<strong id="revenue">₹0.00</strong>
-</div>
-<div class="stat">
-<small>Owner Coins</small>
-<strong id="ownerCoins">0</strong>
-</div>
-<div class="stat">
-<small>Commission</small>
-<strong id="commission">₹0.00</strong>
-</div>
-<div class="stat">
-<small>GST</small>
-<strong id="gst">₹0.00</strong>
-</div>
-<div class="stat">
-<small>Owner Salary</small>
-<strong id="salary">₹0.00</strong>
-</div>
-<div class="stat">
-<small>Total Users</small>
-<strong id="totalUsers">0</strong>
-</div>
-</div>
+   <div>
+    <button class="primary mine-button" onclick="tapCoin()">👆 TAP TO MINE</button>
+   </div>
 
-<button class="primary full" onclick="loadOwnerFinance()">REFRESH FINANCE</button>
-<p id="financeMessage" class="muted"></p>
-</div>
+   <p id="tapMessage" class="success"></p>
+   <p class="muted">Mining rewards are verified by the server.</p>
+  </div>
+ </div>
+
+ <!-- WALLET -->
+ <div id="walletTab" class="card hidden">
+  <h2>💳 MY WALLET</h2>
+  <div class="balance"><span id="walletBalance">0</span> <small>Coins</small></div>
+  <p>Estimated value: ₹<span id="walletValue2">0.00</span></p>
+  <hr>
+  <h3>Withdrawal</h3>
+  <div class="notice">
+   PAN verification is required before salary eligibility.
+   Withdrawal and payout services will be enabled after secure backend verification.
+  </div>
+  <button class="secondary full" disabled>WITHDRAWAL COMING SOON</button>
+ </div>
+
+ <!-- REFERRAL -->
+ <div id="referralTab" class="card hidden">
+  <h2>👥 REFERRAL PROGRAM</h2>
+  <p>Referral information</p>
+  <div class="balance">₹299</div>
+  <p class="muted">Referral rewards are subject to server-side verification and approval.</p>
+  <input id="referralCode" readonly placeholder="Your referral code">
+  <button class="secondary full" onclick="copyReferral()">COPY REFERRAL CODE</button>
+  <p id="refMessage"></p>
+ </div>
+
+ <!-- MEMBER INFORMATION -->
+ <div class="section-grid">
+  <div class="info">
+   <div class="info-icon">🛡️</div>
+   <h3>PAN VERIFICATION</h3>
+   <p>Required for salary eligibility</p>
+  </div>
+  <div class="info">
+   <div class="info-icon">📅</div>
+   <h3>MONTHLY SALARY</h3>
+   <p>1st of every month<br>Within 24 hours</p>
+  </div>
+  <div class="info">
+   <div class="info-icon">₹</div>
+   <h3>MINIMUM SALARY</h3>
+   <p>₹1,000<br>Payment eligibility</p>
+  </div>
+  <div class="info">
+   <div class="info-icon">🧾</div>
+   <h3>GST</h3>
+   <p>Separate tax<br>As applicable</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:15px">
+  <h2>👑 MEMBERSHIP PLANS</h2>
+  <p class="muted">Choose your membership plan.</p>
+  <div class="plans">
+   <div class="plan">
+    <h3>FREE</h3>
+    <p>30 min play<br>30 min break</p>
+    <button class="secondary">ACTIVE</button>
+   </div>
+   <div class="plan">
+    <h3>₹99</h3>
+    <p>10 hours</p>
+    <button class="primary" disabled>BUY NOW</button>
+   </div>
+   <div class="plan">
+    <h3>₹299</h3>
+    <p>3 days<br>Max 10 hrs/day</p>
+    <button class="primary" disabled>BUY NOW</button>
+   </div>
+  </div>
+  <p class="muted" style="font-size:11px">
+   Paid memberships will be enabled after payment verification.
+  </p>
+ </div>
+
+ <div class="card">
+  <div class="welcome">
+   <div>
+    <strong>🛡️ Secure Platform</strong>
+    <p class="muted">Your account information matters.</p>
+   </div>
+   <div style="text-align:right">
+    <strong>🔥 PRABHA AI</strong>
+    <p class="muted">Tap • Earn • Grow</p>
+   </div>
+  </div>
+ </div>
+
+ <!-- PRIVATE OWNER PANEL -->
+ <div id="ownerSection" class="card owner-panel hidden">
+  <h2>👑 Private Owner Dashboard</h2>
+  <p class="muted">Only accessible to the authorized owner.</p>
+
+  <div class="statgrid">
+   <div class="stat"><small>Total Revenue</small><strong id="revenue">₹0.00</strong></div>
+   <div class="stat"><small>Owner Coins</small><strong id="ownerCoins">0</strong></div>
+   <div class="stat"><small>Commission</small><strong id="commission">₹0.00</strong></div>
+   <div class="stat"><small>GST</small><strong id="gst">₹0.00</strong></div>
+   <div class="stat"><small>Owner Salary</small><strong id="salary">₹0.00</strong></div>
+   <div class="stat"><small>Total Users</small><strong id="totalUsers">0</strong></div>
+  </div>
+
+  <button class="primary full" onclick="loadOwnerFinance()">REFRESH FINANCE</button>
+  <p id="financeMessage" class="muted"></p>
+ </div>
 
 </section>
 </main>
 
-<footer>PRABHA AI © 2026 · Secure Rewards Platform</footer>
+<footer>PRABHA AI © 2026 · Rewards Platform</footer>
+
+<div class="bottom hidden" id="bottomNav">
+ <button class="active" onclick="showTab('mine',null,this)"><span>🏠</span>Home</button>
+ <button onclick="showTab('mine',null,this)"><span>⛏️</span>Mining</button>
+ <button onclick="showTab('wallet',null,this)"><span>💳</span>Wallet</button>
+ <button onclick="showTab('referral',null,this)"><span>👥</span>Team</button>
+ <button onclick="showTab('referral',null,this)"><span>👤</span>Profile</button>
+</div>
 
 <script type="module">
 
@@ -194,9 +599,8 @@ import {
  httpsCallable
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-functions.js";
 
-// FIREBASE CONFIGURATION
 const firebaseConfig = {
- apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342jXbag",
+ apiKey: "AIzaSyBVpPlJ99NLLpay4mZChCH_mmN342kJbag",
  authDomain: "prabha-ai-b9c42.firebaseapp.com",
  projectId: "prabha-ai-b9c42",
  storageBucket: "prabha-ai-b9c42.firebasestorage.app",
@@ -228,7 +632,6 @@ window.login = async function(){
   const email=$("email").value.trim();
   const password=$("password").value;
   if(!email || !password) throw Error("Enter email and password.");
-
   await signInWithEmailAndPassword(auth,email,password);
  }catch(e){
   message("authMessage",e.message,"error");
@@ -245,9 +648,7 @@ window.register = async function(){
    throw Error("Enter your name, email and password (minimum 6 characters).");
 
   const result=await createUserWithEmailAndPassword(auth,email,password);
-
   await updateProfile(result.user,{displayName:name});
-
   message("authMessage","Account created successfully.","success");
  }catch(e){
   message("authMessage",e.message,"error");
@@ -264,19 +665,20 @@ onAuthStateChanged(auth,async user=>{
  if(!user){
   $("authSection").classList.remove("hidden");
   $("appSection").classList.add("hidden");
-  $("logoutBtn").hidden=true;
+  $("logoutBtn").classList.add("hidden");
+  $("bottomNav").classList.add("hidden");
   return;
  }
 
  $("authSection").classList.add("hidden");
  $("appSection").classList.remove("hidden");
- $("logoutBtn").hidden=false;
+ $("logoutBtn").classList.remove("hidden");
+ $("bottomNav").classList.remove("hidden");
 
  $("userName").textContent=user.displayName || "Member";
  $("userEmail").textContent=user.email || "";
 
  const isOwner=user.uid===OWNER_UID;
-
  $("ownerSection").classList.toggle("hidden",!isOwner);
 
  await loadUserProfile();
@@ -292,16 +694,13 @@ async function loadUserProfile(){
 
   if(snap.exists()){
    const data=snap.data();
-
    currentBalance=Number(data.balance || 0);
-
    $("userName").textContent=data.name || currentUser.displayName || "Member";
    $("referralCode").value=data.referralCode || currentUser.uid;
   }else{
    currentBalance=0;
    $("referralCode").value=currentUser.uid;
   }
-
   updateBalance();
  }catch(e){
   message("tapMessage","Unable to load wallet: "+e.message,"error");
@@ -309,9 +708,14 @@ async function loadUserProfile(){
 }
 
 function updateBalance(){
- $("balance").textContent=currentBalance.toLocaleString("en-IN");
- $("walletBalance").textContent=currentBalance.toLocaleString("en-IN");
- $("walletValue").textContent=(currentBalance*0.01).toFixed(2);
+ const coins=currentBalance.toLocaleString("en-IN");
+ const rupees=(currentBalance*0.01).toFixed(2);
+
+ $("balance").textContent=coins;
+ $("walletBalance").textContent=coins;
+ $("walletValue").textContent=rupees;
+ $("walletValue2").textContent=rupees;
+ $("balanceValue").textContent="≈ ₹"+rupees;
 }
 
 window.tapCoin=async function(){
@@ -321,7 +725,6 @@ window.tapCoin=async function(){
  message("tapMessage","Verifying your tap securely...");
 
  try{
-  // Server decides reward using authenticated UID.
   const tapCoinFunction=httpsCallable(functions,"tapCoin");
   const result=await tapCoinFunction({});
 
@@ -333,12 +736,7 @@ window.tapCoin=async function(){
    }
 
    updateBalance();
-
-   message(
-    "tapMessage",
-    "Successful tap! Reward verified by server. ❤️",
-    "success"
-   );
+   message("tapMessage","Successful tap! Reward verified by server. ❤️","success");
   }else{
    message("tapMessage",result.data?.message || "Tap not accepted.","error");
   }
@@ -350,7 +748,7 @@ window.tapCoin=async function(){
  }
 };
 
-window.showTab=function(tab,button){
+window.showTab=function(tab,button,bottomButton){
  ["mine","wallet","referral"].forEach(t=>{
   $(t+"Tab").classList.toggle("hidden",t!==tab);
  });
@@ -359,7 +757,13 @@ window.showTab=function(tab,button){
   b.classList.remove("active");
  });
 
- button.classList.add("active");
+ if(button) button.classList.add("active");
+
+ document.querySelectorAll(".bottom button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ if(bottomButton) bottomButton.classList.add("active");
 };
 
 window.copyReferral=async function(){
@@ -377,10 +781,8 @@ window.loadOwnerFinance=async function(){
  message("financeMessage","Loading secure owner finance...");
 
  try{
-  // Finance is returned by a server-authorized callable function.
   const financeFunction=httpsCallable(functions,"getOwnerFinance");
   const result=await financeFunction({});
-
   const d=result.data || {};
 
   $("revenue").textContent="₹"+Number(d.revenue||0).toFixed(2);
@@ -399,4 +801,5 @@ window.loadOwnerFinance=async function(){
 
 </script>
 </body>
-</html>
+ </html>
+ 
