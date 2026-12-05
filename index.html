@@ -488,14 +488,18 @@ $("tapBtn").onclick=()=>{
  $("progressTotal").textContent=taps;
 };
 
-display();
- <script>
+ display();
+
 const BACKEND_URL = "https://prabha-ai-backend.prabheshjatfitla.workers.dev";
 
 fetch(BACKEND_URL)
   .then(response => response.text())
   .then(data => console.log("Prabha AI Backend:", data))
   .catch(error => console.error("Backend Error:", error));
+
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
